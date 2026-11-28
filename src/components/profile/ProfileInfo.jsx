@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import useProfile from "../../hooks/useProfile";
 
 import {
@@ -8,10 +8,16 @@ import {
   TextField,
   Typography,
   Alert,
+  Button,
 } from "@mui/material";
+import useUpdateProfile from "../../hooks/useUpdateProfile";
+
+
 
 function ProfileInfo() {
   const { data, isLoading, isError, error } = useProfile();
+const {mutate: updateProfile,isPending,isSuccess ,isError:updateError}= useUpdateProfile();
+
 
   if (isLoading) return <CircularProgress />;
 
@@ -70,6 +76,7 @@ function ProfileInfo() {
            
           
           />
+        
         </Box>
       </Box>
     </Container>

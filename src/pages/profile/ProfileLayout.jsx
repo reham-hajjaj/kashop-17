@@ -30,10 +30,29 @@ function ProfileLayout() {
               component={Link}
               to="/profile/order"
               fullWidth
-              sx={{ justifyContent: "flex-start" }}
+              sx={{ justifyContent: "flex-start", mb: 1 }}
             >
               My Orders
             </Button>
+
+            <Button
+              component={Link}
+              to="/profile/update-profile"
+              fullWidth
+              sx={{ justifyContent: "flex-start", mb: 1 }}
+            >
+             Update Profile
+            </Button>
+
+            <Button
+              component={Link}
+              to="/profile/change-password"
+              fullWidth
+              sx={{ justifyContent: "flex-start" }}
+            >
+              Change Password
+            </Button>
+
           </Paper>
         </Grid>
 

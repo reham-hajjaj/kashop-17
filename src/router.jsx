@@ -13,6 +13,8 @@ import ProtectedRoute from "./components/ProtectedRouter.jsx";
 import ProfileLayout from "./pages/profile/ProfileLayout.jsx";
 import ProfileInfo from "./components/profile/ProfileInfo.jsx";
 import ProfileOrders from "./components/profile/ProfileOrders.jsx";
+import UpdateProfile from "./components/profile/UpdateProfile.jsx";
+import ChangePassword from "./components/profile/ChangePassword.jsx";
 
 const router = createBrowserRouter([
   {
@@ -49,6 +51,14 @@ const router = createBrowserRouter([
               {
                 path:"order",
                 element:<ProfileOrders/>
+              },
+              {
+path:"update-profile",
+element:<UpdateProfile/>
+              },
+              {
+                path:"change-password",
+                element:<ChangePassword/>
               }
             ]
           }
