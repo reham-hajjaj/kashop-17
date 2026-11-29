@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import useUpdateProfile from "../../hooks/useUpdateProfile";
 import { Button, TextField, Box } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 function UpdateProfile() {
   const [email, setEmail] = useState("");
-
+ const { t } = useTranslation();
   const {
     mutate: updateProfile,
     isPending,
@@ -21,7 +22,7 @@ function UpdateProfile() {
   return (
     <Box component="form" onSubmit={handleSubmit}>
       <TextField
-        label="New Email"
+        label={t("updateProfile.newEmail")}
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}

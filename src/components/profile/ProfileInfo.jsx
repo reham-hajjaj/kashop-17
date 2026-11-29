@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import useProfile from "../../hooks/useProfile";
+import { useTranslation } from "react-i18next";
 
 import {
   Box,
@@ -12,12 +13,16 @@ import {
 } from "@mui/material";
 import useUpdateProfile from "../../hooks/useUpdateProfile";
 
-
-
 function ProfileInfo() {
-  const { data, isLoading, isError, error } = useProfile();
-const {mutate: updateProfile,isPending,isSuccess ,isError:updateError}= useUpdateProfile();
+  const { t } = useTranslation();
 
+  const { data, isLoading, isError, error } = useProfile();
+  const {
+    mutate: updateProfile,
+    isPending,
+    isSuccess,
+    isError: updateError,
+  } = useUpdateProfile();
 
   if (isLoading) return <CircularProgress />;
 
@@ -40,43 +45,37 @@ const {mutate: updateProfile,isPending,isSuccess ,isError:updateError}= useUpdat
           variant="h4"
           sx={{ textAlign: "center", mb: 3 }}
         >
-          My Profile
+          {t("profile.title")}
         </Typography>
 
         <Box>
           <TextField
-            label="Full Name"
+            label={t("profile.fullName")}
             fullWidth
             margin="normal"
-          
             InputProps={{ readOnly: true }}
           />
 
           <TextField
-            label="Email"
+            label={t("profile.email")}
             type="email"
             fullWidth
             margin="normal"
-         
             InputProps={{ readOnly: true }}
           />
 
           <TextField
-            label="Phone Number"
+            label={t("profile.phoneNumber")}
             fullWidth
             margin="normal"
-          
             InputProps={{ readOnly: true }}
           />
 
           <TextField
-            label="City"
+            label={t("profile.city")}
             fullWidth
             margin="normal"
-           
-          
           />
-        
         </Box>
       </Box>
     </Container>

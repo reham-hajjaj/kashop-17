@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import useProfile from "../../hooks/useProfile";
 
 import {
@@ -17,7 +18,7 @@ import {
 
 function ProfileOrders() {
   const { data, isLoading, isError, error } = useProfile();
-
+const { t } = useTranslation();
   const orders = data?.orders ?? [];
 
   if (isLoading) return <CircularProgress />;
@@ -30,7 +31,7 @@ function ProfileOrders() {
     <Card sx={{ borderRadius: 3, boxShadow: 3 }}>
       <CardContent>
         <Typography variant="h5" fontWeight="bold" mb={3}>
-          My Orders
+        {t('profileorders.myOrders')}
         </Typography>
 
         <TableContainer>
@@ -39,10 +40,10 @@ function ProfileOrders() {
             {/* Table Header */}
             <TableHead>
               <TableRow>
-                <TableCell>ID</TableCell>
-                <TableCell>Payment Status</TableCell>
-                 <TableCell>AmountPaid</TableCell>
-                <TableCell>Status</TableCell>
+                <TableCell>{t('profileorders.id')}</TableCell>
+                <TableCell>{t('profileorders.paymentStatus')}</TableCell>
+                 <TableCell>{t('profileorders.amountPaid')}</TableCell>
+                <TableCell>{t("profileorders.status")}</TableCell>
 
               </TableRow>
             </TableHead>
@@ -80,7 +81,7 @@ function ProfileOrders() {
               ) : (
                 <TableRow>
                   <TableCell colSpan={3} align="center">
-                    No Orders Found
+               {t("profileorders.noOrders")}
                   </TableCell>
                 </TableRow>
               )}

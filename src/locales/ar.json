@@ -22,6 +22,52 @@
     "reviews": "التقييمات",
     "noReviews": "لا توجد تقييمات حتى الآن"
     
-  }
+  },
   
+  "checkout": {
+    "title": "إتمام الطلب",
+    "orderItems": "منتجات الطلب",
+    "product": "المنتج",
+    "price": "السعر",
+    "quantity": "الكمية",
+    "total": "الإجمالي",
+    "orderSummary": "ملخص الطلب",
+    "subtotal": "المجموع الفرعي",
+    "totalPrice": "السعر الإجمالي",
+    "paymentMethod": "طريقة الدفع",
+    "visa": "فيزا",
+    "cash": "نقداً",
+    "payNow": "ادفع الآن"
+  },
+  "profile": {
+  "title": "ملفي الشخصي",
+  "fullName": "الاسم الكامل",
+  "email": "البريد الإلكتروني",
+  "phoneNumber": "رقم الهاتف",
+  "city": "المدينة"
+},
+"profileorders": {
+  "myOrders": "طلباتي",
+  "id": "رقم الطلب",
+  "paymentStatus": "حالة الدفع",
+  "amountPaid": "المبلغ المدفوع",
+  "status": "حالة الطلب",
+  "notSpecified": "غير محدد",
+  "unknown": "غير معروف",
+  "noOrders": "لا توجد طلبات حالياً"
+},
+"updateProfile": {
+  "newEmail": "البريد الإلكتروني الجديد",
+"updating": "جارٍ التحديث..."
+},
+"changePassword": {
+  "changePassword": "تغيير كلمة المرور",
+"currentPassword": "كلمة المرور الحالية",
+"newPassword": "كلمة المرور الجديدة",
+"confirmNewPassword": "تأكيد كلمة المرور الجديدة",
+"passwordChanged": "تم تغيير كلمة المرور بنجاح!",
+"updating": "جارٍ التحديث..."
 }
+
+}
+  

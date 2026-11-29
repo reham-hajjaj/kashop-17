@@ -18,12 +18,12 @@ import {
   TableRow,
 } from "@mui/material";
 import useCheckout from "../../hooks/useCheckout";
-
+import { useTranslation } from 'react-i18next';
 function Checkout() {
   const { data, isLoading, isError, error } = useCart();
 const {
   mutate: checkout} = useCheckout();
-
+const {t} =useTranslation();
   const [paymentMethod, setPaymentMethod] = useState("cash");
 
   if (isLoading) return <CircularProgress />;
@@ -41,7 +41,7 @@ const {
       }}
     >
       <Typography variant="h4" fontWeight="bold" mb={4}>
-        Checkout
+       { t('checkout.title')}
       </Typography>
 
       <Box
@@ -66,7 +66,7 @@ const {
             }}
           >
             <Typography variant="h5" fontWeight="bold" mb={3}>
-              Order Items
+             {t('checkout.orderItems')} Order Items
             </Typography>
 
             <TableContainer>
@@ -74,19 +74,19 @@ const {
                 <TableHead>
                   <TableRow sx={{ bgcolor: "action.hover" }}>
                     <TableCell>
-                      Product
+                     {t('checkout.product')} Product
                     </TableCell>
 
                     <TableCell align="center">
-                      Price
+                     {t('checkout.price')}
                     </TableCell>
 
                     <TableCell align="center">
-                      Quantity
+                     {t("checkout.quantity")}
                     </TableCell>
 
                     <TableCell align="right">
-                      Total
+                 {t("checkout.total")}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -144,7 +144,7 @@ const {
             }}
           >
             <Typography color="text.secondary">
-              Subtotal
+              {t("checkout.subtotal")}
             </Typography>
 
             <Typography fontWeight="bold">
@@ -162,7 +162,7 @@ const {
             }}
           >
             <Typography fontWeight="bold">
-              Total Price
+             {t("checkout.totalPrice")}
             </Typography>
 
             <Typography
@@ -177,7 +177,7 @@ const {
           <Divider sx={{ mb: 3 }} />
 
          <Typography variant="h6" fontWeight="bold" mb={2}>
-  Payment Method
+ {t("checkout.paymentMethod")}
 </Typography>
 
 <ToggleButtonGroup
@@ -190,11 +190,11 @@ const {
     }
   }}
 >
-  <ToggleButton value="Visa">
+  <ToggleButton value= {t("checkout.visa")}>
     Visa
   </ToggleButton>
 
-  <ToggleButton value="cash">
+  <ToggleButton value={t("checkout.cash")}>
     Cash
   </ToggleButton>
 </ToggleButtonGroup>
@@ -208,7 +208,7 @@ const {
   }}
   onClick={() => checkout({ paymentMethod })}
 >
-  Pay Now
+   {t("checkout.payNow")}
 </Button>
         </Paper>
       </Box>

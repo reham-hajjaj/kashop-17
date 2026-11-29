@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import useChangePassword from '../../hooks/useChangePassword'
 import { Box, Button, TextField, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 function ChangePassword() {
     const[passwordData,setPasswordData]=useState({
@@ -16,7 +17,7 @@ function ChangePassword() {
       [e.target.name]: e.target.value,
     });
   };
-
+  const { t } = useTranslation();
   const handleSubmit = (e) => {
     e.preventDefault();
     changePassword(passwordData);
@@ -24,11 +25,11 @@ function ChangePassword() {
   return (
    <Box component="form" onSubmit={handleSubmit}>
       <Typography variant="h5" mb={2}>
-        Change Password
+   {t("changePassword.changePassword")}
       </Typography>
 
       <TextField
-        label="Current Password"
+        label={t("changePassword.changePassword")}
         name="CurrentPassword"
         type="password"
         value={passwordData.CurrentPassword}
@@ -39,7 +40,7 @@ function ChangePassword() {
       />
 
       <TextField
-        label="New Password"
+        label={t("changePassword.changePassword")}
         name="NewPassword"
         type="password"
         value={passwordData.NewPassword}
@@ -50,7 +51,7 @@ function ChangePassword() {
       />
 
       <TextField
-        label="Confirm New Password"
+        label={t("changePassword.currentPassword")}
         name="ConfirmNewPassword"
         type="password"
         value={passwordData.ConfirmNewPassword}
