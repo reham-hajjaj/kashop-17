@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
 
 import UseProduct from '../hooks/UseProduct';
@@ -21,10 +21,16 @@ import {
 } from '@mui/material';
 import { Bounce, toast } from 'react-toastify';
 import UseAddToCart from '../hooks/UseAddToCart';
+import useAddToReview from '../hooks/useAddToReview';
+import AddReview from '../components/AddReview';
+
+
 
 function ProductDetails() {
   const navigate = useNavigate();
-
+const {mutate:addTOReview,isPending:addTOReviewPending}=useAddToReview();
+const[rating,setRating]=useState(4);
+const[comment,setComment]=useState("");
   const token = useAuthStore((state) => state.token);
 
   const {id} = useParams();
@@ -88,7 +94,11 @@ transition: Bounce,
       }
     });
   };
-
+const handleAddToReview =()=>{
+  addTOReview({
+   Rating:rating,Comment:comment,
+  });
+};
   return (
     <>
       <Box
@@ -176,7 +186,10 @@ transition: Bounce,
           No reviews yet.
         </Typography>
       )}
+      <AddReview productId={id}/>
+    
     </>
+    
   );
 }
 

@@ -15,6 +15,8 @@ import ProfileInfo from "./components/profile/ProfileInfo.jsx";
 import ProfileOrders from "./components/profile/ProfileOrders.jsx";
 import UpdateProfile from "./components/profile/UpdateProfile.jsx";
 import ChangePassword from "./components/profile/ChangePassword.jsx";
+import Products from "./pages/products/Products.jsx";
+
 
 const router = createBrowserRouter([
   {
@@ -28,6 +30,10 @@ const router = createBrowserRouter([
       {
         path: "product/:id",
         element: <ProductDetails />,
+      },
+      {
+        path:"products",
+        element:<Products/>
       },
       {
         element: <ProtectedRoute />,

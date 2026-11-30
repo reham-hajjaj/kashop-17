@@ -6,7 +6,8 @@
     "register": "إنشاء حساب",
     "logout": "تسجيل الخروج",
     "switchLanguage": "English",
-    "profile": "الصفحة الشخصية"
+    "profile": "الصفحة الشخصية",
+    "products":"المنتجات"
   },
   "home": {
     "categories": "التصنيفات",

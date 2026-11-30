@@ -10,12 +10,14 @@ import {
   Typography,
   Alert,
   Button,
+  Link,
 } from "@mui/material";
 import useUpdateProfile from "../../hooks/useUpdateProfile";
+import { useNavigate } from "react-router";
 
 function ProfileInfo() {
   const { t } = useTranslation();
-
+const navigate = useNavigate();
   const { data, isLoading, isError, error } = useProfile();
   const {
     mutate: updateProfile,
@@ -76,7 +78,14 @@ function ProfileInfo() {
             fullWidth
             margin="normal"
           />
+         
         </Box>
+        <Button
+      variant="contained"
+      onClick={() => navigate("/cart")}
+    >
+      Go to My Cart
+    </Button>
       </Box>
     </Container>
   );

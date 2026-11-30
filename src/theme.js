@@ -92,8 +92,10 @@ const getTheme = (mode) => {
           },
         },
       },
+      
     },
   });
+  
 };
 
 export default getTheme;
