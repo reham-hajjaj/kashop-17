@@ -11,10 +11,11 @@ import { useTranslation } from "react-i18next";
 
 import { UseCategories } from "../../hooks/UseCategories";
 import CategoryItem from "./CategoriesItem";
+import { useNavigate } from "react-router";
 
 function Categories() {
   const { t } = useTranslation();
-
+const navigate = useNavigate();
   const { data, isLoading, isError, error } = UseCategories();
 
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -42,11 +43,14 @@ function Categories() {
       </Typography>
 
       <Box sx={{ p: 3 }}>
-        <CategoryItem
-          categories={data ?? []}
-          value={selectedCategory}
-          onChange={handleChange}
-        />
+       < CategoryItem
+  categories={data ?? []}
+  value=""
+  onChange={(event) => {
+    navigate(`/products?categoryId=${event.target.value}`);
+  }}
+
+/>
       </Box>
     </Container>
   );

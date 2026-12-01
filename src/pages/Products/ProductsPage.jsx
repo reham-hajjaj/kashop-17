@@ -16,13 +16,16 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { UseCategories } from "../../hooks/UseCategories";
+import CategoryItem from "../../components/Categories/CategoriesItem";
 
 function ProductsPage() {
   const { t } = useTranslation();
 
   // Page State
   const [page, setPage] = useState(1);
-
+  const { data: categories = [] } = UseCategories ();
+const [selectedCategory, setSelectedCategory] = useState("");
   // Sort State
   const [sortOption, setSortOption] = useState("price-desc");
   const [minPrice, setMinPrice] = useState("");
@@ -62,6 +65,10 @@ const [appliedMaxPrice, setAppliedMaxPrice] = useState("");
     page,
     limit: 3,
     ...sortOptions[sortOption],
+    categoryId:
+    selectedCategory === ""
+      ? undefined
+      : Number(selectedCategory),
  minPrice:
     appliedMinPrice === ""
       ? undefined
@@ -158,6 +165,21 @@ const [appliedMaxPrice, setAppliedMaxPrice] = useState("");
   >
     Apply Filter
   </Button>
+</Box>
+<Box sx={{ mt: 3 }}>
+  <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
+    Category ID
+  </Typography>
+
+  <CategoryItem
+    categories={categories}
+    value={selectedCategory}
+    onChange={(e) => {
+      setSelectedCategory(e.target.value);
+      setPage(1);
+    }}
+    width="100%"
+  />
 </Box>
       </Box>
 
