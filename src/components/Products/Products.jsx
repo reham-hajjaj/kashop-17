@@ -13,6 +13,7 @@ function Products() {
   const { t } = useTranslation();
 
   const { data, isPending, isError } = UseProducts();
+ 
 
   if (isPending) {
     return <CircularProgress />;

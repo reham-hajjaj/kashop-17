@@ -45,8 +45,8 @@ const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
           <Button color="inherit" component={Link} to="/">
            {t("nav.home")}
           </Button>
-          <Button color="inherit" component={Link} to="/">
-           {t("nav.products")}
+          <Button color="inherit" component={Link} to="/products">
+           {t("nav.productsPage")}
           </Button>
             <Button color="inherit" component={Link} to="/cart">
            {t("nav.carts")}
