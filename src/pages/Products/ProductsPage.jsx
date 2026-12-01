@@ -24,6 +24,7 @@ function ProductsPage() {
 
   // Page State
   const [page, setPage] = useState(1);
+ 
   const { data: categories = [] } = UseCategories ();
 const [selectedCategory, setSelectedCategory] = useState("");
   // Sort State
@@ -81,6 +82,11 @@ const [appliedMaxPrice, setAppliedMaxPrice] = useState("");
  const totalPages = Math.ceil(
   (data?.totalCount || 0) / (data?.limit || 3)
 );
+const filteredProducts = (data ?? []).filter((product) =>
+  product.name
+    ?.toLowerCase()
+    .includes(searchTerm.toLowerCase())
+);
   const handleSortChange = (event) => {
     setSortOption(event.target.value);
     setPage(1);
@@ -122,6 +128,7 @@ const [appliedMaxPrice, setAppliedMaxPrice] = useState("");
       {/* Left Column - Empty for Future Use */}
       <Box>
         {/* LEFT COLUMN - FILTER */}
+        
 <Box
   sx={{
     p: 3,
