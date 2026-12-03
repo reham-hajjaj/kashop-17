@@ -19,12 +19,18 @@ import {
 import { UseCategories } from "../../hooks/UseCategories";
 import CategoryItem from "../../components/Categories/CategoriesItem";
 
+import Search from "../../components/Search/Search";
+
+import useSearch from "../../hooks/useSearch";
+
 function ProductsPage() {
   const { t } = useTranslation();
 
   // Page State
   const [page, setPage] = useState(1);
- 
+ const [search, setSearch] = useState("");
+
+const {data:products, isLoading: searchLoading,} = useSearch(search);
   const { data: categories = [] } = UseCategories ();
 const [selectedCategory, setSelectedCategory] = useState("");
   // Sort State
@@ -82,11 +88,7 @@ const [appliedMaxPrice, setAppliedMaxPrice] = useState("");
  const totalPages = Math.ceil(
   (data?.totalCount || 0) / (data?.limit || 3)
 );
-const filteredProducts = (data ?? []).filter((product) =>
-  product.name
-    ?.toLowerCase()
-    .includes(searchTerm.toLowerCase())
-);
+
   const handleSortChange = (event) => {
     setSortOption(event.target.value);
     setPage(1);
@@ -111,7 +113,7 @@ const filteredProducts = (data ?? []).filter((product) =>
     <Typography variant="h4" sx={{ mb: 4 }}>
       {t("home.products")}
     </Typography>
-
+<Search onSearch={setSearch} />
     {/* Main Page Grid */}
     <Box
       sx={{
@@ -138,12 +140,12 @@ const filteredProducts = (data ?? []).filter((product) =>
   }}
 >
   <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
-    Filter By Price
+   {t("products.filterByPrice")}
   </Typography>
 
   <TextField
     fullWidth
-    label="Min Price"
+    label={t("products.minPrice")}
     type="number"
     size="small"
     value={minPrice}
@@ -153,7 +155,7 @@ const filteredProducts = (data ?? []).filter((product) =>
 
   <TextField
     fullWidth
-    label="Max Price"
+    label={t("products.maxPrice")}
     type="number"
     size="small"
     value={maxPrice}
@@ -170,7 +172,7 @@ const filteredProducts = (data ?? []).filter((product) =>
       setPage(1);
     }}
   >
-    Apply Filter
+   {t("products.applyFilter")}
   </Button>
 </Box>
 <Box sx={{ mt: 3 }}>
@@ -196,7 +198,7 @@ const filteredProducts = (data ?? []).filter((product) =>
         {/* Sort By */}
         <Box sx={{ mb: 3, maxWidth: 250, ml: "auto" }}>
           <Typography sx={{ mb: 1 }}>
-            Sort By
+         {t("products.sortBy")}
           </Typography>
 
           <Select
@@ -206,27 +208,27 @@ const filteredProducts = (data ?? []).filter((product) =>
             size="small"
           >
             <MenuItem value="name-asc">
-              Name: A to Z
+           {t("products.nameAToZ")}
             </MenuItem>
 
             <MenuItem value="name-desc">
-              Name: Z to A
+         {t("products.nameZToA")}
             </MenuItem>
 
             <MenuItem value="rating-desc">
-              Rating: Highest to Lowest
+             {t("products.ratingHighToLow")}
             </MenuItem>
 
             <MenuItem value="rating-asc">
-              Rating: Lowest to Highest
+           {t("products.ratingLowToHigh")}
             </MenuItem>
 
             <MenuItem value="price-asc">
-              Price: Low to High
+           {t("products.priceLowToHigh")}
             </MenuItem>
 
             <MenuItem value="price-desc">
-              Price: High to Low
+           {t("products.priceHighToLow")}
             </MenuItem>
           </Select>
         </Box>

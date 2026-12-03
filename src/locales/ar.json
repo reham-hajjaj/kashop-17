@@ -21,7 +21,24 @@
     "inStock": "متوفر في المخزون",
 
     "reviews": "التقييمات",
-    "noReviews": "لا توجد تقييمات حتى الآن"
+    "noReviews": "لا توجد تقييمات حتى الآن",
+     "filterByPrice": "تصفية حسب السعر",
+"minPrice": "أقل سعر",
+"maxPrice": "أعلى سعر",
+"applyFilter": "تطبيق الفلتر",
+"sortByPrice": "ترتيب حسب السعر",
+"lowToHigh": "السعر: من الأقل إلى الأعلى",
+"highToLow": "السعر: من الأعلى إلى الأقل",
+"sortBy": "ترتيب حسب",
+"nameAToZ": "الاسم: من A إلى Z",
+"nameZToA": "الاسم: من Z إلى A",
+"ratingHighToLow": "التقييم: من الأعلى إلى الأقل",
+"ratingLowToHigh": "التقييم: من الأقل إلى الأعلى",
+"priceLowToHigh": "السعر: من الأقل إلى الأعلى",
+"priceHighToLow": "السعر: من الأعلى إلى الأقل",
+"search": "بحث",
+"searchPlaceholder": "اكتبي اسم المنتج",
+"noProductsFound": "لم يتم العثور على منتجات"
     
   },
   
@@ -69,6 +86,7 @@
 "passwordChanged": "تم تغيير كلمة المرور بنجاح!",
 "updating": "جارٍ التحديث..."
 }
+
 
 }
   

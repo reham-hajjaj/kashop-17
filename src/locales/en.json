@@ -21,7 +21,24 @@
     "inStock": "In Stock",
    
     "reviews": "Reviews",
-    "noReviews": "No Reviews Yet"
+    "noReviews": "No Reviews Yet",
+     "filterByPrice": "Filter by Price",
+"minPrice": "Min Price",
+"maxPrice": "Max Price",
+"applyFilter": "Apply Filter",
+"sortByPrice": "Sort by Price",
+"lowToHigh": "Price: Low to High",
+"highToLow": "Price: High to Low",
+"sortBy": "Sort By",
+"nameAToZ": "Name: A to Z",
+"nameZToA": "Name: Z to A",
+"ratingHighToLow": "Rating: High to Low",
+"ratingLowToHigh": "Rating: Low to High",
+"priceLowToHigh": "Price: Low to High",
+"priceHighToLow": "Price: High to Low",
+"search": "Search",
+"searchPlaceholder": "Enter product name",
+"noProductsFound": "No products found"
   }
   ,
   "cart": {
@@ -75,6 +92,7 @@
 "passwordChanged": "Password changed successfully!",
 "updating": "Updating..."
 }
+
 
 
 }
