@@ -24,7 +24,8 @@ import Search from "../../components/Search/Search";
 import useSearch from "../../hooks/useSearch";
 
 function ProductsPage() {
-  const { t } = useTranslation();
+  const { t } = useTranslation(); 
+  
 
   // Page State
   const [page, setPage] = useState(1);
