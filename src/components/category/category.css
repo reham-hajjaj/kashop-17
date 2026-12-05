@@ -1,0 +1,147 @@
+.category-section {
+  width: 100%;
+  padding: 64px 40px;
+  background-color: #f8f8fa;
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.category-label {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px;
+  color: #c13c98;
+  margin-bottom: 8px !important;
+}
+
+.category-main-title {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  color: #17263d;
+}
+
+.category-main-description {
+  max-width: 400px;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #9299a5;
+}
+
+/* Category Cards */
+
+.category-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Icon */
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f8fa;
+  border-radius: 12px;
+}
+
+.category-icon svg {
+  font-size: 22px;
+}
+
+/* Typography */
+
+.category-card-title {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #17263d;
+}
+
+.category-products-count {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #9299a5;
+  background-color: #f8f8fa;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.category-description {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #9299a5;
+  min-height: 48px;
+}
+
+/* Image */
+
+.category-image {
+  width: 100%;
+  max-width: 357.33px;
+  height: 176px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Browse Button */
+
+.category-link {
+  align-self: center;
+  color: #263957 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  margin-top: 4px !important;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .category-section {
+    padding: 48px 24px;
+  }
+
+  .category-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .category-main-title {
+    font-size: 28px !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .category-section {
+    padding: 40px 16px;
+  }
+
+  .category-main-title {
+    font-size: 25px !important;
+  }
+
+  .category-card-title {
+    font-size: 20px !important;
+  }
+
+  .category-image {
+    max-width: 100%;
+  }
+}
