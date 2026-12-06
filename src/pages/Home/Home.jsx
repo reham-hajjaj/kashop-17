@@ -4,12 +4,14 @@ import Products from '../../components/Products/Products';
 import { UseProducts } from '../../hooks/UseProducts';
 import Hero from '../../components/hero/Hero';
 import Category from '../../components/category/Category';
+import SignatureEssentials from '../../components/signatureEssentials/SignatureEssentials';
 export default function Home() {
   const{data}=UseProducts();
   return (
     <>
     <Hero/>
    < Category/>
+< SignatureEssentials/>
       <Categories />
       <Products />
     </>
