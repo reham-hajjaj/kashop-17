@@ -37,7 +37,7 @@ const navigate = useNavigate();
   }
 
   return (
-    <Container sx={{ mt: 4, mb: 4 }}>
+    <Container sx={{ mt: 4, mb: 4, }}>
       <Typography variant="h4" sx={{ mb: 3 }}>
         {t("home.categories")}
       </Typography>

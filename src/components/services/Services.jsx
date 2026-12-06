@@ -10,7 +10,10 @@ import "./services.css";
 const Services = () => {
   return (
     <Box className="services-section">
-      <Box className="services-container">
+      <Box className="services-container" sx={{
+        bgcolor: "background.default",
+        color: "text.primary",
+      }} >
 
         <Services.Item
           icon={<LocalShippingOutlinedIcon />}

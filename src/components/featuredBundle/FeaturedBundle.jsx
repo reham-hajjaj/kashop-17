@@ -17,7 +17,11 @@ import { useNavigate } from "react-router";
 const FeaturedBundle = () => {
     const navigate = useNavigate();
   return (
-    <Box  className="featured-bundle-section">
+    <Box  className="featured-bundle-section"  sx={{
+        bgcolor: "background.default",
+        color: "text.primary",
+      }}
+ >
       <Box className="featured-bundle">
 
         {/* Left Content */}

@@ -1,0 +1,147 @@
+.footer {
+  width: 100%;
+  padding: 48px 0 24px;
+  background-color: #f5f4f1;
+}
+
+.footer-container {
+  max-width: 1280px !important;
+}
+
+.footer-top {
+  padding-bottom: 48px;
+}
+
+/* Brand */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #263957;
+}
+
+.footer-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background-color: #c13c98;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* Titles */
+.footer-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #263957;
+  margin-bottom: 4px !important;
+}
+
+/* Description */
+.footer-description {
+  font-size: 13px !important;
+  line-height: 1.8 !important;
+  max-width: 250px;
+}
+
+/* Links */
+.footer-link {
+  color: #9299a5 !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #c13c98 !important;
+}
+
+/* Email Subscribe */
+.footer-subscribe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.footer-email {
+  width: 211px;
+}
+
+.footer-email .MuiOutlinedInput-root {
+  height: 30px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.footer-email .MuiOutlinedInput-input {
+  padding: 5px 12px;
+}
+
+.footer-subscribe-button {
+  width: 68px;
+  min-width: 68px;
+  height: 30px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: none;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+.footer-subscribe-button:hover {
+  background-color: #92266f !important;
+}
+
+/* Divider */
+.footer-divider {
+  border-color: rgba(38, 57, 87, 0.12) !important;
+  margin-bottom: 24px !important;
+}
+
+/* Bottom Section */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer {
+    padding: 40px 0 20px;
+  }
+
+  .footer-top {
+    padding-bottom: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom-links {
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+
+  .footer-subscribe {
+    max-width: 100%;
+  }
+}

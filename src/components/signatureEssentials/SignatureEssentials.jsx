@@ -23,10 +23,13 @@ const navigate = useNavigate();
 
 const { mutate: addToCart, isPending } = UseAddToCart();
   return (
-    <Box className="signature-section">
+    <Box className="signature-section" sx={{
+        bgcolor: "background.default",
+        color: "text.primary",
+      }} >
 
       {/* Header */}
-      <Box className="signature-header">
+      <Box className="signature-header" >
         <Box>
           <Typography className="signature-label">
             FEATURED DROPS

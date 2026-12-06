@@ -16,10 +16,13 @@ import "./category.css";
 
 function Category() {
   return (
-    <Box className="category-section">
+    <Box className="category-section"sx={{
+        bgcolor: "background.default",
+        color: "text.primary",
+      }}>
 
       {/* Section Header */}
-      <Box className="category-header">
+      <Box className="category-header" >
         <Box>
           <Typography className="category-label">
             COLLECTIONS
@@ -37,11 +40,11 @@ and precision noise cancellation.
       </Box>
 
       {/* Category Grid - 3 Columns */}
-      <Grid container spacing={3}>
+      <Grid container spacing={3} >
 
         {/* Column 1: Electronics & Audio */}
         <Grid item xs={12} md={4}>
-          <Box className="category-card">
+          <Box className="category-card" >
 
             <Box className="category-icon">
               <HeadphonesIcon />
