@@ -5,6 +5,7 @@ import { UseProducts } from '../../hooks/UseProducts';
 import Hero from '../../components/hero/Hero';
 import Category from '../../components/category/Category';
 import SignatureEssentials from '../../components/signatureEssentials/SignatureEssentials';
+import Services from '../../components/services/Services';
 export default function Home() {
   const{data}=UseProducts();
   return (
@@ -14,6 +15,7 @@ export default function Home() {
 < SignatureEssentials/>
       <Categories />
       <Products />
+      <Services/>
     </>
   );
 }
