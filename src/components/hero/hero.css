@@ -1,11 +1,33 @@
 /* Main Hero Section */
 .hero-section {
-  padding: 48px 20px;
+  width: 100%;
+  max-width: 1280px;
+  height: 662px;
+  box-sizing: border-box;
+  margin: 0 auto;
+
+  padding: 48px 0 32px;
+}
+
+/* Main Layout */
+.hero-layout {
+  width: 100%;
+  height: 582px;
+
+  display: grid;
+  grid-template-columns: 569.96px 596px;
+  column-gap: 6px;
+
+  justify-content: center;
+  align-items: center;
 }
 
 /* Text Column */
 .hero-content {
-  height: 100%;
+  width: 569.96px;
+  height: 422.39px;
+  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -20,7 +42,7 @@
 
 .hero-title {
   line-height: 1.2 !important;
-  color: #000;
+  color: inherit;
 }
 
 .hero-title-highlight {
@@ -42,26 +64,40 @@
 }
 
 .hero-feature-label {
-  color: #000;
+  color: inherit;
+}
+
+/* Right Side: Product Gallery */
+.hero-gallery {
+  width: 596px;
+  height: 582px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
 
 /* Main Product Card */
 .hero-main-card {
-  width: 100%;
-  max-width: 341px;
-  height: 486px;
-  margin: 0 auto;
+  width: 341px;
+  height: 480.25px;
+  flex: 0 0 341px;
+
+  box-sizing: border-box;
   border-radius: 12px !important;
   overflow: hidden;
-  background-color: #fff !important;
-  color: #000;
+
   display: flex;
   flex-direction: column;
 }
 
+/* Main Product Image */
 .hero-main-image {
   height: 320px;
   padding: 16px;
+  box-sizing: border-box;
+
   display: flex;
   justify-content: center;
   align-items: center;
@@ -75,16 +111,17 @@
   display: block;
 }
 
+/* Main Card Content */
 .hero-main-card .hero-card-content {
   padding: 8px 16px 16px !important;
+
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  color: #000;
 }
 
 .hero-product-description {
-  color: #000 !important;
+  color: inherit;
 }
 
 .hero-main-price {
@@ -94,12 +131,13 @@
   padding-top: 8px;
   text-align: right;
 }
+
 /* Third Column: Two Product Cards */
 .hero-small-cards {
-  width: 100%;
-  max-width: 239px;
+  width: 239px;
   height: 582px;
-  margin: 0 auto;
+  flex: 0 0 239px;
+
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -107,14 +145,15 @@
 
 /* Each Small Card */
 .hero-small-card {
-  width: 100%;
+  width: 239px;
   height: 283px;
   min-width: 0;
   flex: 0 0 283px;
+
+  box-sizing: border-box;
   border-radius: 12px !important;
   overflow: hidden;
-  background-color: #fff !important;
-  color: #000;
+
   display: flex;
   flex-direction: column;
 }
@@ -124,7 +163,10 @@
   width: 100%;
   height: 190px;
   padding: 12px;
+  box-sizing: border-box;
+
   flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -141,30 +183,73 @@
 .hero-small-card .hero-card-content {
   padding: 8px 12px 12px !important;
   flex-grow: 1;
-  color: #000;
 }
 
 .hero-small-price {
-  color: #000;
   font-weight: 600 !important;
   margin-top: 8px !important;
 }
 
 /* Responsive Design */
-@media (max-width: 900px) {
-  .hero-main-image {
-    height: 280px;
+@media (max-width: 1200px) {
+  .hero-section {
+    height: auto;
+    padding: 40px 24px;
+  }
+
+  .hero-layout {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hero-content {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-gallery {
+    width: 100%;
+    height: auto;
+    gap: 7px;
+  }
+
+  .hero-main-card {
+    width: calc((100% - 7px) * 0.587);
+    flex: 1 1 0;
+    height: 480px;
   }
 
   .hero-small-cards {
-    max-width: 100%;
-    height: auto;
+    width: calc((100% - 7px) * 0.413);
+    flex: 1 1 0;
+    height: 582px;
   }
 
   .hero-small-card {
     width: 100%;
-    max-width: 239px;
+  }
+}
+
+/* Tablet and Mobile */
+@media (max-width: 900px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .hero-content {
+    max-width: 569.96px;
     margin: 0 auto;
+  }
+
+  .hero-gallery {
+    max-width: 596px;
+    margin: 0 auto;
+  }
+
+  .hero-main-card {
+    height: 406px;
   }
 }
 
@@ -174,28 +259,38 @@
   }
 
   .hero-content {
-    gap: 14px;
+    gap:6px;
   }
 
   .hero-title {
     font-size: 2rem !important;
   }
 
+  .hero-gallery {
+    height: auto;
+    align-items: stretch;
+  }
+
+  .hero-main-card {
+    height: 420px;
+  }
+
   .hero-main-image {
-    height: 280px;
+    height: 260px;
   }
 
   .hero-small-cards {
     height: auto;
+    gap: 7px;
   }
 
   .hero-small-card {
     height: 283px;
-    flex: 0 0 283px;
+    flex: 0 0 204px;
   }
 
   .hero-small-image {
-    height: 190px;
+    height: 125px;
   }
 
   .hero-features {

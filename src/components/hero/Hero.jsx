@@ -1,15 +1,17 @@
 import React from "react";
 import {
   Box,
-  Grid,
   Typography,
   Button,
   Stack,
   Chip,
+  Card,
+  CardContent,
 } from "@mui/material";
-import { Card, CardContent } from "@mui/material";
+
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router";
+
 import "./hero.css";
 
 function Hero() {
@@ -17,114 +19,120 @@ function Hero() {
 
   return (
     <Box className="hero-section">
-      <Grid
-        container
-        spacing={2}
-        alignItems="stretch"
-      >
-        {/* Column 1: Text */}
-        <Grid size={{ xs: 12, md: 5 }}>
-          <Box className="hero-content">
-            <Chip
-              label="NEW IN STORE"
-              size="small"
-              className="hero-chip"
-            />
+      <Box className="hero-layout">
 
-            <Typography
-              variant="h3"
-              fontWeight={700}
-              className="hero-title"
+        {/* Column 1: Text Content */}
+
+        <Box className="hero-content">
+          <Chip
+            label="NEW IN STORE"
+            size="small"
+            className="hero-chip"
+          />
+
+          <Typography
+            variant="h3"
+            fontWeight={700}
+            className="hero-title"
+          >
+            Engineered for Life,
+
+            <Box
+              component="span"
+              className="hero-title-highlight"
             >
-              Engineered for Life,
+              Styled for You
+            </Box>
+          </Typography>
 
-              <Box
-                component="span"
-                className="hero-title-highlight"
+          <Typography
+            color="text.secondary"
+            className="hero-description"
+          >
+            Discover curated high-grade electronics,
+            flagship phones, and contemporary apparel
+            crafted for everyday living and quiet modern
+            distinction.
+          </Typography>
+
+          <Stack
+            direction="row"
+            spacing={2}
+            flexWrap="wrap"
+            className="hero-buttons"
+          >
+            <Button
+              variant="contained"
+              endIcon={<ArrowForwardIcon />}
+              onClick={() => navigate("/products")}
+            >
+              Explore Collection
+            </Button>
+
+            <Button variant="outlined">
+              View Categories
+            </Button>
+          </Stack>
+
+          <Stack
+            direction="row"
+            spacing={3}
+            className="hero-features"
+          >
+            <Box>
+              <Typography fontWeight={700}>
+                4.9 / 5.0
+              </Typography>
+
+              <Typography
+                variant="caption"
+                className="hero-feature-label"
               >
-                Styled for You
-              </Box>
-            </Typography>
+                Customer Rating
+              </Typography>
+            </Box>
 
-            <Typography
-              color="text.secondary"
-              className="hero-description"
-            >
-              Discover curated high-grade electronics,
-              flagship phones, and contemporary apparel
-              crafted for everyday living and quiet modern
-              distinction.
-            </Typography>
+            <Box>
+              <Typography fontWeight={700}>
+                2-Year
+              </Typography>
 
-            <Stack
-              direction="row"
-              spacing={2}
-              flexWrap="wrap"
-              className="hero-buttons"
-            >
-              <Button
-                variant="contained"
-                endIcon={<ArrowForwardIcon />}
-                onClick={() => navigate("/products")}
+              <Typography
+                variant="caption"
+                color="text.secondary"
               >
-                Explore Collection
-              </Button>
+                Warranty
+              </Typography>
+            </Box>
 
-              <Button variant="outlined">
-                View Categories
-              </Button>
-            </Stack>
+            <Box>
+              <Typography fontWeight={700}>
+                Carbon 0
+              </Typography>
 
-            <Stack
-              direction="row"
-              spacing={3}
-              className="hero-features"
-            >
-              <Box>
-                <Typography fontWeight={700}>
-                  4.9 / 5.0
-                </Typography>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+              >
+                Sustainable
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
 
-                <Typography
-                  variant="caption"
-                  className="hero-feature-label"
-                >
-                  Customer Rating
-                </Typography>
-              </Box>
+        {/* Right Side: Product Gallery */}
 
-              <Box>
-                <Typography fontWeight={700}>
-                  2-Year
-                </Typography>
+        <Box className="hero-gallery">
 
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                >
-                  Warranty
-                </Typography>
-              </Box>
+          {/* Column 2: Main Product */}
 
-              <Box>
-                <Typography fontWeight={700}>
-                  Carbon 0
-                </Typography>
-
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                >
-                  Sustainable
-                </Typography>
-              </Box>
-            </Stack>
-          </Box>
-        </Grid>
-
-        {/* Column 2: Main Product */}
-        <Grid size={{ xs: 12, md: 4 }}>
-          <Card className="hero-main-card">
+          <Card
+            className="hero-main-card"
+            sx={{
+              backgroundColor: "background.paper",
+              color: "text.primary",
+            }}
+          >
             <Box className="hero-main-image">
               <Box
                 component="img"
@@ -142,6 +150,7 @@ function Hero() {
               <Typography
                 variant="body2"
                 className="hero-product-description"
+                color="text.secondary"
               >
                 Ultra low-latency audio
               </Typography>
@@ -151,14 +160,20 @@ function Hero() {
               </Typography>
             </CardContent>
           </Card>
-        </Grid>
 
-        {/* Column 3: Two Product Cards */}
-        <Grid size={{ xs: 12, md: 3 }}>
+          {/* Column 3: Two Product Cards */}
+
           <Stack className="hero-small-cards">
 
             {/* Phone Card */}
-            <Card className="hero-small-card">
+
+            <Card
+              className="hero-small-card"
+              sx={{
+                backgroundColor: "background.paper",
+                color: "text.primary",
+              }}
+            >
               <Box className="hero-small-image">
                 <Box
                   component="img"
@@ -180,7 +195,14 @@ function Hero() {
             </Card>
 
             {/* Clothes Card */}
-            <Card className="hero-small-card">
+
+            <Card
+              className="hero-small-card"
+              sx={{
+                backgroundColor: "background.paper",
+                color: "text.primary",
+              }}
+            >
               <Box className="hero-small-image">
                 <Box
                   component="img"
@@ -202,8 +224,9 @@ function Hero() {
             </Card>
 
           </Stack>
-        </Grid>
-      </Grid>
+        </Box>
+
+      </Box>
     </Box>
   );
 }
