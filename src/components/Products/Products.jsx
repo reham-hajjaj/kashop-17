@@ -8,12 +8,11 @@ import {
 import { UseProducts } from "../../hooks/UseProducts";
 import ProductCard from "./ProductCard";
 import { useTranslation } from "react-i18next";
-
+import './products.css';
 function Products() {
   const { t } = useTranslation();
 
   const { data, isPending, isError } = UseProducts();
- 
 
   if (isPending) {
     return <CircularProgress />;
@@ -28,26 +27,16 @@ function Products() {
   }
 
   return (
-    <Box>
+    <Box className="products-section">
       <Typography
         variant="h5"
         component="h2"
-        sx={{ mb: 4 }}
+        className="products-title"
       >
         {t("home.products")}
       </Typography>
 
-      <Box
-        sx={{
-          display: "grid",
-          gap: 2,
-          gridTemplateColumns: {
-            xs: "repeat(2,1fr)",
-            sm: "repeat(3,1fr)",
-            md: "repeat(4,1fr)",
-          },
-        }}
-      >
+      <Box className="products-grid">
         {data?.map((product) => (
           <ProductCard
             key={product.id}

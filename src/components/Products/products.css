@@ -1,0 +1,58 @@
+/* =========================
+   Products Section
+========================= */
+
+.products-section {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 55px 40px 65px;
+  box-sizing: border-box;
+}
+
+/* =========================
+   Products Title
+========================= */
+
+.products-title {
+  margin-bottom: 28px !important;
+  font-weight: 600 !important;
+}
+
+/* =========================
+   Products Grid
+========================= */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 900px) {
+  .products-section {
+    padding: 45px 25px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-section {
+    padding: 35px 16px 45px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

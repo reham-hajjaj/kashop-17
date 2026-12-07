@@ -62,19 +62,23 @@
 }
 
 /* Email Subscribe */
+حدد
+/* Email Subscribe */
 .footer-subscribe {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
+  width: 314.82px;
+  max-width: 100%;
 }
 
 .footer-email {
-  width: 211px;
+  width: 197.15px;
+  flex: 0 0 197.15px;
 }
 
 .footer-email .MuiOutlinedInput-root {
-  height: 30px;
+  height: 30.41px;
   border-radius: 8px;
   font-size: 13px;
 }
@@ -84,9 +88,9 @@
 }
 
 .footer-subscribe-button {
-  width: 68px;
-  min-width: 68px;
-  height: 30px;
+  width: 99.67px;
+  min-width: 99.67px;
+  height: 30.41px;
   padding: 0;
   border-radius: 8px;
   font-size: 10px;
@@ -94,6 +98,7 @@
   text-transform: none;
   box-shadow: none;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .footer-subscribe-button:hover {

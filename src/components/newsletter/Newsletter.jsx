@@ -7,7 +7,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-
+import "./newsletter.css";
 function Newsletter() {
    const [subscribed, setSubscribed] = useState(false); 
   return (

@@ -18,10 +18,11 @@ const FeaturedBundle = () => {
     const navigate = useNavigate();
   return (
     <Box  className="featured-bundle-section"  sx={{
-        bgcolor: "background.default",
-        color: "text.primary",
-      }}
- >
+    bgcolor: "background.paper",
+    color: "text.primary",
+    borderColor: "divider",
+  }} >
+ 
       <Box className="featured-bundle">
 
         {/* Left Content */}
