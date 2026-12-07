@@ -1,0 +1,322 @@
+import {
+  AppBar,
+  Box,
+  Button,
+  Badge,
+  IconButton,
+  Toolbar,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+
+import React from "react";
+import { Link } from "react-router";
+
+import { useAuthStore } from "../../store/useAuthStore";
+import { useThemeStore } from "../../store/ThemeStore";
+import { useLanguageStore } from "../../store/LanguageStore";
+
+import { useTranslation } from "react-i18next";
+
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import PersonIcon from "@mui/icons-material/Person";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+
+function Navbar() {
+  const token = useAuthStore((state) => state.token);
+  const logout = useAuthStore((state) => state.logout);
+
+  const toggleMode = useThemeStore((state) => state.toggleMode);
+  const mode = useThemeStore((state) => state.mode);
+
+  const language = useLanguageStore((state) => state.language);
+  const toggleLanguage = useLanguageStore(
+    (state) => state.toggleLanguage
+  );
+
+  const { t } = useTranslation();
+
+  const Logout = () => {
+    logout();
+  };
+
+  return (
+    <AppBar
+      position="static"
+      elevation={0}
+      sx={{
+        backgroundColor: "background.paper",
+        color: "text.primary",
+        borderBottom: "1px solid",
+        borderColor: "divider",
+      }}
+    >
+      <Toolbar
+        sx={{
+          height: "64px",
+          minHeight: "64px !important",
+          maxWidth: "1280px",
+          width: "100%",
+          mx: "auto",
+          px: { xs: 2, md: 3 },
+
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr auto",
+            md: "1fr 309.9px 1fr",
+          },
+
+          alignItems: "center",
+          direction: "ltr",
+          gap: 1,
+        }}
+      >
+        {/* Right Side: Login and Register */}
+
+        <Box
+          sx={{
+    display: { xs: "none", md: "flex" },
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 1,
+    gridColumn: 3,
+    gridRow: 1,
+  }}
+        >
+          {token ? (
+            <Button
+              onClick={Logout}
+              sx={{
+                color: "text.primary",
+                textTransform: "none",
+                fontWeight: 500,
+              }}
+            >
+              {t("nav.logout")}
+            </Button>
+          ) : (
+            <>
+              <Button
+                component={Link}
+                to="/login"
+                sx={{
+                  color: "text.primary",
+                  textTransform: "none",
+                  fontWeight: 500,
+                }}
+              >
+                {t("nav.login")}
+              </Button>
+
+              <Button
+                component={Link}
+                to="/register"
+                variant="contained"
+                sx={{
+                  backgroundColor: "#C13C98",
+                  color: "#FFFFFF",
+                  borderRadius: "6px",
+                  px: 2,
+                  textTransform: "none",
+                  fontWeight: 600,
+                  boxShadow: "none",
+
+                  "&:hover": {
+                    backgroundColor: "#92266F",
+                    boxShadow: "none",
+                  },
+                }}
+              >
+                {t("nav.register")}
+              </Button>
+            </>
+          )}
+        </Box>
+
+        {/* Center: Navigation Links */}
+
+        <Box
+          sx={{
+            gridColumn: { xs: 1, md: 2 },
+            gridRow: 1,
+
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+
+            width: { xs: "auto", md: "309.9px" },
+            height: "20px",
+
+            gap: { xs: 0.5, md: 0.8 },
+            flexShrink: 0,
+          }}
+        >
+          <Button
+            component={Link}
+            to="/"
+            sx={{
+              minWidth: 0,
+              px: 0.5,
+              fontSize: "13px",
+              color: "#C13C98",
+              textTransform: "none",
+              fontWeight: 600,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {t("nav.home")}
+          </Button>
+
+          <Button
+            component={Link}
+            to="/about"
+            sx={{
+              minWidth: 0,
+              px: 0.5,
+              fontSize: "13px",
+              color: "text.primary",
+              textTransform: "none",
+              fontWeight: 500,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {t("nav.about", "About")}
+          </Button>
+
+          <Button
+            component={Link}
+            to="/products"
+            sx={{
+              minWidth: 0,
+              px: 0.5,
+              fontSize: "13px",
+              color: "text.primary",
+              textTransform: "none",
+              fontWeight: 500,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {t("nav.productsPage")}
+          </Button>
+
+          <Tooltip title={t("nav.carts")}>
+            <IconButton
+              component={Link}
+              to="/cart"
+              size="small"
+              sx={{
+                color: "text.primary",
+                p: 0.5,
+              }}
+            >
+              <Badge color="primary" variant="dot">
+                <ShoppingCartIcon fontSize="small" />
+              </Badge>
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title={t("nav.profile")}>
+            <IconButton
+              component={Link}
+              to="/profile"
+              size="small"
+              sx={{
+                color: "text.primary",
+                p: 0.5,
+              }}
+            >
+              <PersonIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </Box>
+
+        {/* Left Side: Logo and Settings */}
+
+        <Box
+          sx={{
+    gridColumn: { xs: 2, md: 1 },
+    gridRow: 1,
+
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-start",
+    gap: { xs: 0.5, md: 1 },
+
+    direction: "ltr",
+    flexShrink: 0,
+  }}
+        >
+          <Box
+            component={Link}
+            to="/"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.5,
+              textDecoration: "none",
+              color: "text.primary",
+              flexShrink: 0,
+            }}
+          >
+            <ShoppingBagOutlinedIcon
+              sx={{
+                color: "#C13C98",
+                fontSize: 26,
+              }}
+            />
+
+            <Typography
+              sx={{
+                fontSize: "18px",
+                fontWeight: 700,
+                letterSpacing: "-0.5px",
+                color: "text.primary",
+              }}
+            >
+              Kashop
+            </Typography>
+          </Box>
+
+          <Tooltip
+            title={
+              mode === "light" ? "Dark mode" : "Light mode"
+            }
+          >
+            <IconButton
+              onClick={toggleMode}
+              size="small"
+              sx={{
+                color: "text.primary",
+              }}
+            >
+              {mode === "light" ? (
+                <DarkModeIcon fontSize="small" />
+              ) : (
+                <LightModeIcon fontSize="small" />
+              )}
+            </IconButton>
+          </Tooltip>
+
+          <Button
+            onClick={toggleLanguage}
+            sx={{
+              color: "text.primary",
+              minWidth: "auto",
+              px: 0.5,
+              fontSize: "12px",
+              textTransform: "none",
+              fontWeight: 600,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {language === "en" ? "العربية" : "English"}
+          </Button>
+        </Box>
+      </Toolbar>
+    </AppBar>
+  );
+}
+
+export default Navbar;
