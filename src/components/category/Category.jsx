@@ -16,49 +16,82 @@ import "./category.css";
 
 function Category() {
   return (
-    <Box className="category-section"sx={{
+    <Box
+      className="category-section"
+      sx={{
         bgcolor: "background.default",
         color: "text.primary",
-      }}>
-
+      }}
+    >
       {/* Section Header */}
-      <Box className="category-header" >
+      <Box className="category-header">
         <Box>
           <Typography className="category-label">
             COLLECTIONS
           </Typography>
 
           <Typography className="category-main-title">
-           Curated by Category
+            Curated by Category
           </Typography>
         </Box>
 
-        <Typography className="category-main-description">
+        <Typography
+          className="category-main-description"
+          sx={{ color: "text.secondary" }}
+        >
           Spatial soundbars, studio monitors, wireless earbuds,
-and precision noise cancellation.
+          and precision noise cancellation.
         </Typography>
       </Box>
 
-      {/* Category Grid - 3 Columns */}
-      <Grid container spacing={3} >
+      {/* Category Grid */}
+      <Grid container spacing={3} className="category-grid">
 
-        {/* Column 1: Electronics & Audio */}
-        <Grid item xs={12} md={4}>
-          <Box className="category-card" >
+        {/* Category 1 */}
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={4}
+          className="category-grid-item"
+        >
+          <Box
+            className="category-card"
+            sx={{
+              bgcolor: "background.paper",
+              borderColor: "divider",
+            }}
+          >
+            <Box className="category-card-top">
+              <Box
+                className="category-icon"
+                sx={{
+                  bgcolor: "action.hover",
+                  color: "primary.main",
+                }}
+              >
+                <HeadphonesIcon />
+              </Box>
 
-            <Box className="category-icon">
-              <HeadphonesIcon />
+              <Typography
+                className="category-count"
+                sx={{
+                  bgcolor: "action.hover",
+                  color: "text.secondary",
+                }}
+              >
+                42 Products
+              </Typography>
             </Box>
- <Typography className="category-count">
-              42 Products
-            </Typography>
 
             <Typography className="category-card-title">
               Electronics & Audio
             </Typography>
 
-           
-            <Typography className="category-description">
+            <Typography
+              className="category-description"
+              sx={{ color: "text.secondary" }}
+            >
               Smart soundbars, studio monitors, wireless earbuds,
               and precision noise cancellation.
             </Typography>
@@ -73,32 +106,60 @@ and precision noise cancellation.
             <Button
               className="category-link"
               endIcon={<ArrowForwardIcon />}
+              sx={{ color: "primary.main" }}
             >
               Browse Electronics
             </Button>
-
           </Box>
         </Grid>
 
-        {/* Column 2: Flagship Phones */}
-        <Grid item xs={12} md={4}>
-          <Box className="category-card">
+        {/* Category 2 */}
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={4}
+          className="category-grid-item"
+        >
+          <Box
+            className="category-card"
+            sx={{
+              bgcolor: "background.paper",
+              borderColor: "divider",
+            }}
+          >
+            <Box className="category-card-top">
+              <Box
+                className="category-icon"
+                sx={{
+                  bgcolor: "action.hover",
+                  color: "primary.main",
+                }}
+              >
+                <SmartphoneIcon />
+              </Box>
 
-            <Box className="category-icon">
-              <SmartphoneIcon />
+              <Typography
+                className="category-count"
+                sx={{
+                  bgcolor: "action.hover",
+                  color: "text.secondary",
+                }}
+              >
+                28 Products
+              </Typography>
             </Box>
- <Typography className="category-count">
-              28 Products
-            </Typography>
+
             <Typography className="category-card-title">
               Flagship Phones
             </Typography>
 
-           
-
-            <Typography className="category-description">
-             Next-gen folding phones, pro camera arrays, edge
-processors, and titanium chassis.
+            <Typography
+              className="category-description"
+              sx={{ color: "text.secondary" }}
+            >
+              Next-gen folding phones, pro camera arrays, edge
+              processors, and titanium chassis.
             </Typography>
 
             <Box
@@ -111,32 +172,60 @@ processors, and titanium chassis.
             <Button
               className="category-link"
               endIcon={<ArrowForwardIcon />}
+              sx={{ color: "primary.main" }}
             >
               Browse Phones
             </Button>
-
           </Box>
         </Grid>
 
-        {/* Column 3: Modern Clothing */}
-        <Grid item xs={12} md={4}>
-          <Box className="category-card">
+        {/* Category 3 */}
+        <Grid
+          item
+          xs={12}
+          sm={6}
+          md={4}
+          className="category-grid-item"
+        >
+          <Box
+            className="category-card"
+            sx={{
+              bgcolor: "background.paper",
+              borderColor: "divider",
+            }}
+          >
+            <Box className="category-card-top">
+              <Box
+                className="category-icon"
+                sx={{
+                  bgcolor: "action.hover",
+                  color: "primary.main",
+                }}
+              >
+                <CheckroomIcon />
+              </Box>
 
-            <Box className="category-icon">
-              <CheckroomIcon />
+              <Typography
+                className="category-count"
+                sx={{
+                  bgcolor: "action.hover",
+                  color: "text.secondary",
+                }}
+              >
+                64 Products
+              </Typography>
             </Box>
- <Typography className="category-count">
-              64 Products
-            </Typography>
+
             <Typography className="category-card-title">
               Modern Clothing
             </Typography>
 
-           
-
-            <Typography className="category-description">
-            Technical tailoring, merino knit layers, weather-
-resistant shells, and everyday luxury essentials.
+            <Typography
+              className="category-description"
+              sx={{ color: "text.secondary" }}
+            >
+              Technical tailoring, merino knit layers, weather-
+              resistant shells, and everyday luxury essentials.
             </Typography>
 
             <Box
@@ -149,10 +238,10 @@ resistant shells, and everyday luxury essentials.
             <Button
               className="category-link"
               endIcon={<ArrowForwardIcon />}
+              sx={{ color: "primary.main" }}
             >
               Browse Apparel
             </Button>
-
           </Box>
         </Grid>
 
