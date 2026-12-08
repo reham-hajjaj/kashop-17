@@ -1,18 +1,56 @@
-import { Box, Button, Typography, Grid, Paper } from "@mui/material";
+import {
+  Box,
+  Button,
+  Typography,
+  Grid,
+  Paper,
+} from "@mui/material";
+
 import { Link, Outlet } from "react-router";
+
+import ProfileHeader from "../../components/profile/ProfileHeader";
+import ProfileOrderPreview from "../../components/profile/ProfileOrderPreview";
+import ProfileInformation from "../../components/profile/ProfileInformation";
 
 function ProfileLayout() {
   return (
     <Box sx={{ p: 4 }}>
-      <Typography variant="h4" fontWeight="bold" mb={3}>
-        My Profile
-      </Typography>
 
-      <Grid container spacing={3} direction="row-reverse">
+      {/* Top Profile Header */}
+      <ProfileHeader />
 
-        {/* Sidebar */}
+      {/* Profile Main Section - Two Columns */}
+      <Grid
+        container
+        spacing={3}
+        direction="row-reverse"
+        sx={{ mt: 1 }}
+      >
+
+        {/* Main Column - Orders */}
+        <Grid size={{ xs: 12, md: 8 }}>
+          <ProfileOrderPreview />
+        </Grid>
+
+        {/* Side Column - Personal Information */}
+        <Grid size={{ xs: 12, md: 4 }}>
+          <ProfileInformation />
+        </Grid>
+
+      </Grid>
+
+      {/* Profile Navigation Section */}
+      <Grid
+        container
+        spacing={3}
+        direction="row-reverse"
+        sx={{ mt: 2 }}
+      >
+
+        {/* Account Menu */}
         <Grid size={{ xs: 12, md: 3 }}>
           <Paper sx={{ p: 2, borderRadius: 3 }}>
+
             <Typography fontWeight="bold" mb={2}>
               Account Menu
             </Typography>
@@ -41,7 +79,7 @@ function ProfileLayout() {
               fullWidth
               sx={{ justifyContent: "flex-start", mb: 1 }}
             >
-             Update Profile
+              Update Profile
             </Button>
 
             <Button
@@ -56,14 +94,21 @@ function ProfileLayout() {
           </Paper>
         </Grid>
 
-        {/* Content */}
+        {/* Nested Pages */}
         <Grid size={{ xs: 12, md: 9 }}>
-          <Paper sx={{ p: 3, borderRadius: 3, minHeight: 350 }}>
+          <Paper
+            sx={{
+              p: 3,
+              borderRadius: 3,
+              minHeight: 350,
+            }}
+          >
             <Outlet />
           </Paper>
         </Grid>
 
       </Grid>
+
     </Box>
   );
 }

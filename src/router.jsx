@@ -17,6 +17,9 @@ import UpdateProfile from "./components/profile/UpdateProfile.jsx";
 import ChangePassword from "./components/profile/ChangePassword.jsx";
 import Products from "./components/Products/Products.jsx";
 import ProductsPage from "./pages/Products/ProductsPage.jsx";
+import ProfileHeader from "./components/profile/ProfileHeader.jsx";
+import ProfileOrderPreview from "./components/profile/ProfileOrderPreview.jsx";
+import ProfileInformation from "./components/profile/ProfileInformation.jsx";
 
 
 
@@ -61,8 +64,20 @@ const router = createBrowserRouter([
                 element:<ProfileOrders/>
               },
               {
+                path:"profile",
+                element:<ProfileHeader/>
+              },
+              {
 path:"update-profile",
 element:<UpdateProfile/>
+              },
+              {
+               path:"profile",
+element:<ProfileOrderPreview/> 
+              },
+              {
+path:"profile",
+element:< ProfileInformation />
               },
               {
                 path:"change-password",
