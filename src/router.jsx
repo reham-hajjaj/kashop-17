@@ -20,6 +20,7 @@ import ProductsPage from "./pages/Products/ProductsPage.jsx";
 import ProfileHeader from "./components/profile/ProfileHeader.jsx";
 import ProfileOrderPreview from "./components/profile/ProfileOrderPreview.jsx";
 import ProfileInformation from "./components/profile/ProfileInformation.jsx";
+import ProfilePersonalInformation from "./components/profile/ProfilePersonalInformation.jsx";
 
 
 
@@ -74,6 +75,10 @@ element:<UpdateProfile/>
               {
                path:"profile",
 element:<ProfileOrderPreview/> 
+              },
+               {
+               path:"profile",
+element:<ProfilePersonalInformation/> 
               },
               {
 path:"profile",

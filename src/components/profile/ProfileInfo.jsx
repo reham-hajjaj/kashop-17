@@ -1,93 +1,127 @@
-import React, { useState } from "react";
+import React from "react";
 import useProfile from "../../hooks/useProfile";
 import { useTranslation } from "react-i18next";
 
 import {
   Box,
   CircularProgress,
-  Container,
   TextField,
   Typography,
   Alert,
   Button,
-  Link,
+  Paper,
+  Stack,
 } from "@mui/material";
-import useUpdateProfile from "../../hooks/useUpdateProfile";
+
 import { useNavigate } from "react-router";
 
 function ProfileInfo() {
   const { t } = useTranslation();
-const navigate = useNavigate();
-  const { data, isLoading, isError, error } = useProfile();
-  const {
-    mutate: updateProfile,
-    isPending,
-    isSuccess,
-    isError: updateError,
-  } = useUpdateProfile();
+  const navigate = useNavigate();
 
-  if (isLoading) return <CircularProgress />;
+  const { data, isLoading, isError, error } = useProfile();
+
+  if (isLoading) {
+    return <CircularProgress size={28} />;
+  }
 
   if (isError) {
     return <Alert severity="error">{error?.message}</Alert>;
   }
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 5, mb: 5 }}>
-      <Box
+    <Box
+    sx={{
+      width: "100%",
+      maxWidth: "460px",
+      minWidth: 0,
+    }}
+  >
+    <Paper
+      elevation={0}
+      sx={{
+        width: "100%",
+        p: 2,
+        border: "1px solid",
+        borderColor: "divider",
+        borderRadius: "8px",
+        bgcolor: "background.paper",
+        boxSizing: "border-box",
+      }}
+    >
+      {/* Title */}
+
+      <Typography
+        component="h1"
+        variant="h6"
         sx={{
-          bgcolor: "background.paper",
-          boxShadow: 4,
-          p: 4,
-          borderRadius: 2,
+          fontWeight: 700,
+          textAlign: "left",
+          color: "text.primary",
+          mb: 2,
         }}
       >
-        <Typography
-          component="h1"
-          variant="h4"
-          sx={{ textAlign: "center", mb: 3 }}
-        >
-          {t("profile.title")}
-        </Typography>
+        {t("profile.title")}
+      </Typography>
 
-        <Box>
-          <TextField
-            label={t("profile.fullName")}
-            fullWidth
-            margin="normal"
-            InputProps={{ readOnly: true }}
-          />
+      {/* Profile Fields */}
 
-          <TextField
-            label={t("profile.email")}
-            type="email"
-            fullWidth
-            margin="normal"
-            InputProps={{ readOnly: true }}
-          />
+      <Stack spacing={1.5}>
+        <TextField
+          label={t("profile.fullName")}
+          fullWidth
+          size="small"
+          InputProps={{ readOnly: true }}
+        />
 
-          <TextField
-            label={t("profile.phoneNumber")}
-            fullWidth
-            margin="normal"
-            InputProps={{ readOnly: true }}
-          />
+        <TextField
+          label={t("profile.email")}
+          type="email"
+          fullWidth
+          size="small"
+          InputProps={{ readOnly: true }}
+        />
 
-          <TextField
-            label={t("profile.city")}
-            fullWidth
-            margin="normal"
-          />
-         
-        </Box>
-        <Button
-      variant="contained"
-      onClick={() => navigate("/cart")}
-    >
-      Go to My Cart
-    </Button>
-      </Box>
-    </Container>
+        <TextField
+          label={t("profile.phoneNumber")}
+          fullWidth
+          size="small"
+          InputProps={{ readOnly: true }}
+        />
+
+        <TextField
+          label={t("profile.city")}
+          fullWidth
+          size="small"
+        />
+      </Stack>
+
+      {/* Go to Cart Button */}
+
+      <Button
+        variant="contained"
+        fullWidth
+        onClick={() => navigate("/cart")}
+        sx={{
+          mt: 2,
+          height: "38px",
+          borderRadius: "6px",
+          bgcolor: "primary.main",
+          color: "primary.contrastText",
+          fontSize: "12px",
+          fontWeight: 600,
+          textTransform: "none",
+          boxShadow: "none",
+          "&:hover": {
+            bgcolor: "primary.dark",
+            boxShadow: "none",
+          },
+        }}
+      >
+        Go to My Cart
+      </Button>
+    </Paper>
+  </Box>
   );
 }
 

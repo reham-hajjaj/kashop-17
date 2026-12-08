@@ -4,111 +4,144 @@ import {
   Typography,
   Grid,
   Paper,
+  Stack,
 } from "@mui/material";
 
 import { Link, Outlet } from "react-router";
 
 import ProfileHeader from "../../components/profile/ProfileHeader";
 import ProfileOrderPreview from "../../components/profile/ProfileOrderPreview";
-import ProfileInformation from "../../components/profile/ProfileInformation";
+import ProfilePersonalInformation from "../../components/profile/ProfilePersonalInformation";
 
 function ProfileLayout() {
   return (
-    <Box sx={{ p: 4 }}>
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: "1280px",
+        mx: "auto",
+        px: { xs: 2, md: 3 },
+        py: { xs: 2, md: 3 },
+        boxSizing: "border-box",
+      }}
+    >
+      {/* Profile Header */}
 
-      {/* Top Profile Header */}
-      <ProfileHeader />
+      <Box sx={{ mb: 2 }}>
+        <ProfileHeader />
+      </Box>
 
-      {/* Profile Main Section - Two Columns */}
+      {/* Main Layout */}
+
       <Grid
         container
         spacing={3}
-        direction="row-reverse"
-        sx={{ mt: 1 }}
+        alignItems="flex-start"
+        sx={{
+          width: "100%",
+          direction: "ltr",
+        }}
       >
+        {/* Main Column - Left */}
 
-        {/* Main Column - Orders */}
-        <Grid size={{ xs: 12, md: 8 }}>
-          <ProfileOrderPreview />
+        <Grid
+          size={{ xs: 12, md: 9 }}
+          sx={{
+            minWidth: 0,
+          }}
+        >
+          <Stack spacing={2}>
+            <ProfileOrderPreview />
+<ProfilePersonalInformation/>
+            {/* Current Profile Page */}
+
+            <Box
+              sx={{
+                width: "100%",
+                minWidth: 0,
+              }}
+            >
+              <Outlet />
+            </Box>
+          </Stack>
         </Grid>
 
-        {/* Side Column - Personal Information */}
-        <Grid size={{ xs: 12, md: 4 }}>
-          <ProfileInformation />
-        </Grid>
+        {/* Account Menu - Right */}
 
-      </Grid>
-
-      {/* Profile Navigation Section */}
-      <Grid
-        container
-        spacing={3}
-        direction="row-reverse"
-        sx={{ mt: 2 }}
-      >
-
-        {/* Account Menu */}
-        <Grid size={{ xs: 12, md: 3 }}>
-          <Paper sx={{ p: 2, borderRadius: 3 }}>
-
+        <Grid
+          size={{ xs: 12, md: 3 }}
+          sx={{
+            minWidth: 0,
+          }}
+        >
+          <Paper
+            elevation={0}
+            sx={{
+              width: "100%",
+              p: 2,
+              border: "1px solid",
+              borderColor: "divider",
+              borderRadius: "8px",
+              bgcolor: "background.paper",
+              boxSizing: "border-box",
+            }}
+          >
             <Typography fontWeight="bold" mb={2}>
               Account Menu
             </Typography>
 
-            <Button
-              component={Link}
-              to="/profile"
-              fullWidth
-              sx={{ justifyContent: "flex-start", mb: 1 }}
-            >
-              My Profile
-            </Button>
+            <Stack spacing={1}>
+              <Button
+                component={Link}
+                to="/profile"
+                fullWidth
+                sx={{
+                  justifyContent: "flex-start",
+                  textTransform: "none",
+                }}
+              >
+                My Profile
+              </Button>
 
-            <Button
-              component={Link}
-              to="/profile/order"
-              fullWidth
-              sx={{ justifyContent: "flex-start", mb: 1 }}
-            >
-              My Orders
-            </Button>
+              <Button
+                component={Link}
+                to="/profile/order"
+                fullWidth
+                sx={{
+                  justifyContent: "flex-start",
+                  textTransform: "none",
+                }}
+              >
+                My Orders
+              </Button>
 
-            <Button
-              component={Link}
-              to="/profile/update-profile"
-              fullWidth
-              sx={{ justifyContent: "flex-start", mb: 1 }}
-            >
-              Update Profile
-            </Button>
+              <Button
+                component={Link}
+                to="/profile/update-profile"
+                fullWidth
+                sx={{
+                  justifyContent: "flex-start",
+                  textTransform: "none",
+                }}
+              >
+                Update Profile
+              </Button>
 
-            <Button
-              component={Link}
-              to="/profile/change-password"
-              fullWidth
-              sx={{ justifyContent: "flex-start" }}
-            >
-              Change Password
-            </Button>
-
+              <Button
+                component={Link}
+                to="/profile/change-password"
+                fullWidth
+                sx={{
+                  justifyContent: "flex-start",
+                  textTransform: "none",
+                }}
+              >
+                Change Password
+              </Button>
+            </Stack>
           </Paper>
         </Grid>
-
-        {/* Nested Pages */}
-        <Grid size={{ xs: 12, md: 9 }}>
-          <Paper
-            sx={{
-              p: 3,
-              borderRadius: 3,
-              minHeight: 350,
-            }}
-          >
-            <Outlet />
-          </Paper>
-        </Grid>
-
       </Grid>
-
     </Box>
   );
 }
