@@ -52,22 +52,22 @@ function ProfileHeader() {
           {/* Email and Membership Date */}
           <Typography className="profile-welcome-details">
 
-            <Box component="span">
-              alex.morgan@lifestylemail.com
-            </Box>
+  <Box component="span">
+    alex.morgan@lifestylemail.com
+  </Box>
 
-            <Box
-              component="span"
-              className="profile-details-separator"
-            >
-              ·
-            </Box>
+  <Box
+    component="span"
+    className="profile-details-separator"
+  >
+    ·
+  </Box>
 
-            <Box component="span">
-              Member since November 2022
-            </Box>
+  <Box component="span">
+    Member since November 2022
+  </Box>
 
-          </Typography>
+</Typography>
         </Box>
       </Box>
 

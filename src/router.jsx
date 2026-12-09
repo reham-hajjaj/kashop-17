@@ -22,8 +22,6 @@ import ProfileOrderPreview from "./components/profile/ProfileOrderPreview.jsx";
 import ProfileInformation from "./components/profile/ProfileInformation.jsx";
 import ProfilePersonalInformation from "./components/profile/ProfilePersonalInformation.jsx";
 
-
-
 const router = createBrowserRouter([
   {
     path: "/",
@@ -84,10 +82,12 @@ element:<ProfilePersonalInformation/>
 path:"profile",
 element:< ProfileInformation />
               },
+             
               {
                 path:"change-password",
                 element:<ChangePassword/>
-              }
+              },
+              
             ]
           }
         ],

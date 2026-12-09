@@ -2,7 +2,6 @@ import {
   Box,
   Button,
   Typography,
-  Grid,
   Paper,
   Stack,
 } from "@mui/material";
@@ -13,6 +12,7 @@ import ProfileHeader from "../../components/profile/ProfileHeader";
 import ProfileOrderPreview from "../../components/profile/ProfileOrderPreview";
 import ProfilePersonalInformation from "../../components/profile/ProfilePersonalInformation";
 
+import ProfileTierProgress from "../../components/profile/ProfileTierProgress"
 function ProfileLayout() {
   return (
     <Box
@@ -33,44 +33,24 @@ function ProfileLayout() {
 
       {/* Main Layout */}
 
-      <Grid
-        container
-        spacing={3}
-        alignItems="flex-start"
+      <Box
         sx={{
-          width: "100%",
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            md: "274.33px minmax(0, 1fr)",
+          },
+          gap: "3px",
+          alignItems: "start",
           direction: "ltr",
+          width: "100%",
         }}
       >
-        {/* Main Column - Left */}
+        {/* Left Column - Account Menu */}
 
-        <Grid
-          size={{ xs: 12, md: 9 }}
+        <Box
           sx={{
-            minWidth: 0,
-          }}
-        >
-          <Stack spacing={2}>
-            <ProfileOrderPreview />
-<ProfilePersonalInformation/>
-            {/* Current Profile Page */}
-
-            <Box
-              sx={{
-                width: "100%",
-                minWidth: 0,
-              }}
-            >
-              <Outlet />
-            </Box>
-          </Stack>
-        </Grid>
-
-        {/* Account Menu - Right */}
-
-        <Grid
-          size={{ xs: 12, md: 3 }}
-          sx={{
+            width: "100%",
             minWidth: 0,
           }}
         >
@@ -89,6 +69,8 @@ function ProfileLayout() {
             <Typography fontWeight="bold" mb={2}>
               Account Menu
             </Typography>
+
+            {/* Account Menu Buttons */}
 
             <Stack spacing={1}>
               <Button
@@ -138,10 +120,38 @@ function ProfileLayout() {
               >
                 Change Password
               </Button>
+              <ProfileTierProgress/>
             </Stack>
           </Paper>
-        </Grid>
-      </Grid>
+        </Box>
+
+        {/* Right Column - Existing Content */}
+
+        <Box
+          sx={{
+            width: "100%",
+            minWidth: 0,
+          }}
+        >
+          <Stack spacing={2}>
+            <ProfileOrderPreview />
+
+            <ProfilePersonalInformation />
+
+            {/* Current Profile Page */}
+
+            <Box
+              sx={{
+                width: "100%",
+                minWidth: 0,
+              }}
+            >
+              <Outlet />
+            </Box>
+          </Stack>
+        </Box>
+
+      </Box>
     </Box>
   );
 }
