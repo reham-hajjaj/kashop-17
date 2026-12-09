@@ -1,0 +1,397 @@
+/* ==============================
+   Register Container
+================================ */
+
+.register-container {
+  width: 100%;
+  max-width: 1440px !important;
+  margin: 0 auto;
+  padding: 32px 24px !important;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Register Navbar
+================================ */
+
+.register-navbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+
+.register-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.register-navbar-links a {
+  text-decoration: none;
+  color: #263957;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.register-navbar-links a:hover {
+  color: #C13C98;
+}
+
+/* ==============================
+   Main Register Layout
+================================ */
+
+.register-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+.register-left {
+  width: 492.67px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ==============================
+   Register Image
+================================ */
+
+.register-image {
+  width: 100%;
+  height: 460.01px;
+  background-color: #263957;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.register-image-title {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ==============================
+   Membership Benefits
+================================ */
+
+.register-features {
+  width: 100%;
+}
+
+.register-benefits {
+  width: 100%;
+  min-height: 463.24px;
+  box-sizing: border-box;
+  padding: 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #E8E8ED;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.register-benefits-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #263957;
+  margin-bottom: 4px !important;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.benefit-icon {
+  color: #C13C98;
+  font-size: 25px !important;
+  background-color: #F9EDF5;
+  padding: 9px;
+  border-radius: 8px;
+  box-sizing: content-box;
+  flex-shrink: 0;
+}
+
+.benefit-heading {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #263957;
+  margin-bottom: 4px !important;
+}
+
+.benefit-description {
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  color: #9299A5;
+}
+
+.benefits-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  color: #9299A5;
+  font-size: 12px;
+}
+
+/* ==============================
+   Right Column
+================================ */
+
+.register-right {
+  flex: 1;
+  min-width: 0;
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 32px;
+  box-sizing: border-box;
+}
+.register-title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 44px;
+}
+.register-heading {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: #141B2B;
+  margin-bottom: 12px !important;
+  line-height:44px
+}
+
+.register-subtitle {
+  color: #C13C98;
+  font-size: 14px !important;
+  margin-bottom: 24px !important;
+}
+
+/* ==============================
+   Social Buttons
+================================ */
+
+.register-social-buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.register-social-buttons button {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  text-transform: none;
+  border-color: #E8E8ED;
+  color: #263957;
+  border-radius: 8px;
+}
+
+/* ==============================
+   Register Form
+================================ */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+/* First Name & Last Name */
+
+.register-name-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* All Input Fields */
+
+.register-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.register-input .MuiOutlinedInput-root {
+  background-color: #F1F3FF;
+  border-radius: 8px;
+  min-height: 64px;
+}
+
+.register-input .MuiOutlinedInput-input {
+  color: #615E57;
+}
+
+.register-input .MuiInputLabel-root {
+  color: #615E57;
+}
+
+.register-input .MuiOutlinedInput-notchedOutline {
+  border-color: transparent;
+}
+
+.register-input .MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+  border-color: #C13C98;
+}
+
+.register-input .MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+  border-color: #C13C98;
+  border-width: 1px;
+}
+
+.register-input .MuiFormHelperText-root {
+  margin-left: 4px;
+}
+
+/* ==============================
+   Create Account Button
+================================ */
+
+.register-submit {
+  width: 100%;
+  min-height: 48px;
+  background-color: #C13C98 !important;
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.register-submit:hover {
+  background-color: #92266F !important;
+}
+
+/* ==============================
+   Login Link
+================================ */
+
+.register-login {
+  text-align: center;
+  margin-top: 8px !important;
+  color: #9299A5;
+  font-size: 14px !important;
+}
+
+.register-login a {
+  color: #C13C98;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-login a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   Tablet Responsive
+================================ */
+
+@media (max-width: 1100px) {
+  .register-content {
+    gap: 20px;
+  }
+
+  .register-left {
+    width: 40%;
+  }
+
+  .register-right {
+    flex: 1;
+    padding: 24px;
+  }
+
+  .register-benefits {
+    padding: 24px;
+  }
+}
+
+/* ==============================
+   Mobile Responsive
+================================ */
+
+@media (max-width: 900px) {
+  .register-content {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .register-left,
+  .register-right {
+    width: 100%;
+  }
+
+  .register-left {
+    max-width: 600px;
+  }
+
+  .register-image {
+    height: auto;
+    min-height: 300px;
+  }
+
+  .register-image-title {
+    max-height: 400px;
+  }
+
+  .register-right {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .register-container {
+    padding: 16px !important;
+  }
+
+  .register-navbar {
+    padding: 16px 8px;
+  }
+
+  .register-navbar-links {
+    gap: 18px;
+  }
+
+  .register-navbar-links a {
+    font-size: 13px;
+  }
+
+  .register-name-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .register-benefits {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .register-heading {
+    font-size: 23px !important;
+  }
+
+  .register-right {
+    padding: 20px;
+  }
+
+  .register-social-buttons {
+    gap: 10px;
+  }
+}
