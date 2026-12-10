@@ -1,0 +1,297 @@
+/* Main Cart Page */
+.cart-page {
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 24px 0;
+  box-sizing: border-box;
+}
+
+/* Shipping Banner */
+.shipping-banner {
+  width: 100%;
+  height: 78px;
+  padding: 0 24px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 1px solid #E7E2D9;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.shipping-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shipping-icon {
+  color: #C13C98 !important;
+  font-size: 28px !important;
+}
+
+.timer-icon,
+.timer-value {
+  color: #C13C98 !important;
+}
+
+.shipping-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 24px !important;
+  letter-spacing: 0 !important;
+  color: #141B2B;
+}
+
+.shipping-description {
+  font-size: 13px !important;
+  line-height: 18px !important;
+  color: #9299A5;
+}
+
+.shipping-timer {
+  min-height: 28px;
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background-color: #E7E2D9;
+  border-radius: 4px;
+}
+
+.timer-icon {
+  font-size: 16px !important;
+  color: #C13C98 !important;
+}
+
+.timer-label {
+  font-size: 16px !important;
+  line-height: 24px !important;
+  color: #141B2B !important;
+}
+
+.timer-value {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+  color: #C13C98 !important;
+}
+
+/* Shopping Cart Heading */
+.cart-heading {
+  width: 100%;
+  min-height: 44px;
+  margin: 32px 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-title {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  line-height: 36px !important;
+  color: #141B2B;
+}
+
+/* Main Grid */
+.cart-grid {
+  display: grid;
+  grid-template-columns: 802.67px 389.33px;
+  gap: 24px;
+  align-items: start;
+}
+
+.cart-products-column {
+  width: 100%;
+  min-width: 0;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-summary-column {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Bottom Cart Actions */
+.cart-bottom-actions {
+  width: 100%;
+  height: 52px;
+  margin-top: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+}
+
+.continue-shopping-button {
+  min-width: 0 !important;
+  height: 52px !important;
+  padding: 0 16px !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  color: #141B2B !important;
+}
+
+.clear-cart-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 0;
+}
+
+.clear-cart-button {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  color: #E53935 !important;
+}
+
+/* Cart Benefits Card */
+.cart-benefits {
+  width: 100%;
+  height: 88px;
+  margin-top: 16px;
+  padding: 0 24px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.benefit-icon {
+  font-size: 22px !important;
+  color: #C13C98 !important;
+}
+
+.benefit-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 20px !important;
+  color: #141B2B !important;
+}
+
+/* Loading and Login */
+.cart-message {
+  text-align: center;
+  padding: 80px 16px;
+}
+
+.cart-loading {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+/* Responsive */
+@media (max-width: 1250px) {
+  .cart-page {
+    padding: 24px;
+  }
+
+  .cart-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cart-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cart-summary-column {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .shipping-banner {
+    height: auto;
+    min-height: 78px;
+    padding: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .shipping-title {
+    font-size: 14px !important;
+  }
+
+  .shipping-description {
+    font-size: 11px !important;
+  }
+
+  .shipping-timer {
+    margin-left: auto;
+  }
+
+  .cart-heading {
+    margin: 24px 0;
+  }
+
+  .cart-title {
+    font-size: 23px !important;
+  }
+
+  .cart-bottom-actions {
+    gap: 8px;
+  }
+
+  .continue-shopping-button {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+  }
+
+  .clear-cart-button {
+    font-size: 12px !important;
+  }
+
+  .cart-benefits {
+    height: auto;
+    min-height: 88px;
+    padding: 16px 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .benefit-item {
+    gap: 6px;
+  }
+
+  .benefit-title {
+    font-size: 11px !important;
+  }
+}

@@ -1,13 +1,13 @@
 {
   "nav": {
-    "home":"Home",
-    "carts":"Carts",
+    "home": "Home",
+    "carts": "Carts",
     "login": "Login",
     "register": "Register",
     "logout": "Logout",
     "switchLanguage": "العربية",
-    "profile":"الصفحة الشخصية",
-    "productsPage":"ProductsPage"
+    "profile": "الصفحة الشخصية",
+    "productsPage": "ProductsPage"
   },
   "home": {
     "categories": "Categories",
@@ -19,35 +19,40 @@
     "addToCart": "Add To Cart",
     "adding...": "Adding...",
     "inStock": "In Stock",
-   
     "reviews": "Reviews",
     "noReviews": "No Reviews Yet",
-     "filterByPrice": "Filter by Price",
-"minPrice": "Min Price",
-"maxPrice": "Max Price",
-"applyFilter": "Apply Filter",
-"sortByPrice": "Sort by Price",
-"lowToHigh": "Price: Low to High",
-"highToLow": "Price: High to Low",
-"sortBy": "Sort By",
-"nameAToZ": "Name: A to Z",
-"nameZToA": "Name: Z to A",
-"ratingHighToLow": "Rating: High to Low",
-"ratingLowToHigh": "Rating: Low to High",
-"priceLowToHigh": "Price: Low to High",
-"priceHighToLow": "Price: High to Low",
-"search": "Search",
-"searchPlaceholder": "Enter product name",
-"noProductsFound": "No products found"
-  }
-  ,
+    "filterByPrice": "Filter by Price",
+    "minPrice": "Min Price",
+    "maxPrice": "Max Price",
+    "applyFilter": "Apply Filter",
+    "sortByPrice": "Sort by Price",
+    "lowToHigh": "Price: Low to High",
+    "highToLow": "Price: High to Low",
+    "sortBy": "Sort By",
+    "nameAToZ": "Name: A to Z",
+    "nameZToA": "Name: Z to A",
+    "ratingHighToLow": "Rating: High to Low",
+    "ratingLowToHigh": "Rating: Low to High",
+    "priceLowToHigh": "Price: Low to High",
+    "priceHighToLow": "Price: High to Low",
+    "search": "Search",
+    "searchPlaceholder": "Enter product name",
+    "noProductsFound": "No products found"
+  },
   "cart": {
     "loginMessage": "Please login to view your cart",
     "login": "Login",
     "error": "Failed to load cart items",
-    "clearCart": "Clear Cart"
+    "clearCart": "Clear Cart",
+    "title": "Shopping Cart",
+    "freeShippingTitle": "Eligible for Free Standard Shipping",
+    "freeShippingDescription": "You unlocked free nationwide shipping across your selected items.",
+    "reservedFor": "Reserved for",
+    "continueShopping": "Continue Shopping",
+    "returns": "30-Day Returns",
+    "warranty": "2-Year Warranty",
+    "encryption": "256-bit Encryption"
   },
- 
   "checkout": {
     "title": "Checkout",
     "orderItems": "Order Items",
@@ -64,37 +69,32 @@
     "payNow": "Pay Now"
   },
   "profile": {
-  "title": "My Profile",
-  "fullName": "Full Name",
-  "email": "Email",
-  "phoneNumber": "Phone Number",
-  "city": "City"
-},
-"profileorders": {
-  "myOrders": "My Orders",
-  "id": "ID",
-  "paymentStatus": "Payment Status",
-  "amountPaid": "Amount Paid",
-  "status": "Status",
-  "notSpecified": "Not specified",
-  "unknown": "Unknown",
-  "noOrders": "No Orders Found"
-},
-"updateProfile": {
-"newEmail": "New Email",
-"updating": "Updating..."
-},
-"changePassword": {
-  "changePassword": "Change Password",
-"currentPassword": "Current Password",
-"newPassword": "New Password",
-"confirmNewPassword": "Confirm New Password",
-"passwordChanged": "Password changed successfully!",
-"updating": "Updating..."
+    "title": "My Profile",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phoneNumber": "Phone Number",
+    "city": "City"
+  },
+  "profileorders": {
+    "myOrders": "My Orders",
+    "id": "ID",
+    "paymentStatus": "Payment Status",
+    "amountPaid": "Amount Paid",
+    "status": "Status",
+    "notSpecified": "Not specified",
+    "unknown": "Unknown",
+    "noOrders": "No Orders Found"
+  },
+  "updateProfile": {
+    "newEmail": "New Email",
+    "updating": "Updating..."
+  },
+  "changePassword": {
+    "changePassword": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "passwordChanged": "Password changed successfully!",
+    "updating": "Updating..."
+  }
 }
-
-
-
-}
-
-

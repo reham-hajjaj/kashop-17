@@ -1,0 +1,234 @@
+.cart-summary {
+  width: 100%;
+  min-height: 654.17px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px !important;
+}
+
+/* Order Summary */
+.summary-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 28px !important;
+  color: #141B2B !important;
+  margin-bottom: 24px !important;
+}
+
+/* Promotion Code */
+.promo-box {
+  padding: 12px;
+  background-color: #F3F4F6;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.promo-label {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+  margin-bottom: 10px !important;
+}
+
+.promo-input-row {
+  width: 245.15px;
+  height: 38.41px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.promo-input {
+  width: 174.25px;
+  height: 38.41px;
+  background-color: #FFFFFF;
+  border-radius: 6px 0 0 6px;
+}
+
+.promo-input .MuiOutlinedInput-root {
+  height: 38.41px;
+  font-size: 13px;
+  border-radius: 6px 0 0 6px;
+}
+
+.promo-apply-button {
+  width: 70.90px !important;
+  min-width: 70.90px !important;
+  height: 38.41px !important;
+  padding: 0 !important;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-radius: 0 6px 6px 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+}
+
+/* Price Details */
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-label {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #6B7280;
+}
+
+.summary-value {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+  white-space: nowrap;
+}
+
+.summary-free {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #398653;
+  white-space: nowrap;
+}
+
+.summary-divider {
+  border-color: #E5E7EB !important;
+}
+
+/* Total */
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.summary-total-label {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 32px !important;
+  color: #141B2B !important;
+}
+
+.summary-tax-note {
+  font-size: 11px !important;
+  color: #9299A5;
+}
+
+.summary-total-value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #C13C98;
+  white-space: nowrap;
+}
+
+/* Checkout Button */
+.checkout-button {
+  width: 277.15px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  background-color: #D81B8C !important;
+  color: #FFFFFF !important;
+  border-radius: 9px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 24px !important;
+  text-transform: none !important;
+  align-self: center;
+}
+
+.checkout-button:hover {
+  background-color: #92266F !important;
+}
+
+/* Security Message */
+.security-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #398653;
+}
+
+.security-message svg {
+  font-size: 16px;
+}
+
+.security-message p {
+  font-size: 11px;
+}
+
+/* Payment Options */
+.payment-section {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.payment-title {
+  font-size: 13px !important;
+  color: #9299A5;
+  margin-bottom: 14px !important;
+}
+
+.payment-methods {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-methods p {
+  font-size: 11px;
+  font-weight: 700;
+  color: #263957;
+}
+
+/* Customer Support */
+.summary-support {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.summary-support > svg {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  color: #C13C98;
+}
+
+.support-info {
+  width: 262.52px;
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.support-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+}
+
+.support-description {
+  font-size: 11px !important;
+  color: #9299A5;
+}
