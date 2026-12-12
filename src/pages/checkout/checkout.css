@@ -1,0 +1,1020 @@
+/* ==============================
+   Checkout Page
+============================== */
+
+.checkout-page {
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 32px 0;
+  box-sizing: border-box;
+  color: #263957;
+}
+
+/* ==============================
+   Checkout Header
+============================== */
+
+.checkout-header {
+  margin-bottom: 20px;
+}
+
+.checkout-title {
+  font-family: Inter, sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  line-height: 40px !important;
+  color: #141B2B;
+}
+
+/* ==============================
+   Breadcrumb
+============================== */
+
+.checkout-breadcrumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.breadcrumb-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.breadcrumb-links p {
+  font-size: 13px;
+  color: #9299A5;
+}
+
+.breadcrumb-links .breadcrumb-active {
+  color: #D81B8C;
+  font-weight: 600;
+}
+
+.checkout-security {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-security p {
+  font-size: 12px;
+  color: #9299A5;
+}
+
+/* ==============================
+   Checkout Steps
+============================== */
+
+.checkout-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.checkout-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.checkout-steps-divider {
+  position: absolute;
+  top: 18px;
+  left: 16%;
+  width: 68%;
+  height: 2px;
+  background: #E5E7EB;
+}
+
+.checkout-step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #E5E7EB;
+  color: #9299A5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.checkout-step-number.active {
+  background: #D81B8C;
+  color: #FFFFFF;
+}
+
+.checkout-step-title {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+  margin-bottom: 4px !important;
+}
+
+.checkout-step-description {
+  font-size: 12px !important;
+  color: #9299A5;
+}
+
+/* ==============================
+   Main Checkout Columns
+============================== */
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: minmax(0, 797.33px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.checkout-left-column {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout-right-column {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==============================
+   Shipping Address
+============================== */
+
+.shipping-address {
+  width: 100%;
+  min-height: 767.76px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.shipping-address-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.shipping-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shipping-title .step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #D81B8C;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shipping-heading {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 28px !important;
+  color: #141B2B;
+}
+
+.step-label {
+  font-size: 12px !important;
+  color: #9299A5;
+}
+
+/* ==============================
+   Saved Address
+============================== */
+
+.saved-address {
+  width: 100%;
+  padding: 16px;
+  background: #F8F8FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.saved-address-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.saved-address-label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #9299A5;
+}
+
+.manage-address-btn {
+  color: #D81B8C !important;
+  font-size: 12px !important;
+  text-transform: none !important;
+  min-width: auto !important;
+}
+
+.saved-address-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.saved-address-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.saved-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+}
+
+.default-badge {
+  background: #FCE7F3;
+  color: #D81B8C;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+}
+
+.saved-details,
+.saved-phone {
+  font-size: 12px !important;
+  color: #584049;
+}
+
+.change-address-btn {
+  color: #263957 !important;
+  background: #F0F1F4 !important;
+  font-size: 12px !important;
+  text-transform: none !important;
+  min-width: auto !important;
+}
+
+/* ==============================
+   Shipping Form
+============================== */
+
+.shipping-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field > p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263957;
+}
+
+.form-field .MuiOutlinedInput-root {
+  width: 100%;
+  height: 46px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #263957;
+}
+
+.form-field .MuiOutlinedInput-notchedOutline {
+  border-color: #E5E7EB;
+}
+
+.form-field .MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+  border-color: #9299A5;
+}
+
+.form-field .MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+  border-color: #D81B8C;
+}
+
+.form-field input::placeholder {
+  color: #9299A5;
+  opacity: 1;
+}
+
+.city-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.phone-helper {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: #9299A5 !important;
+}
+
+/* ==============================
+   Shipping Checkboxes
+============================== */
+
+.shipping-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.shipping-checkboxes .MuiFormControlLabel-root {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.shipping-checkboxes .MuiFormControlLabel-label {
+  font-size: 12px;
+  color: #584049;
+}
+
+.shipping-checkboxes .MuiCheckbox-root {
+  color: #9299A5;
+  padding: 7px;
+}
+
+.shipping-checkboxes .MuiCheckbox-root.Mui-checked {
+  color: #D81B8C;
+}
+
+/* ==============================
+   Order Items
+============================== */
+
+.checkout-items-card {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  background: #FFFFFF !important;
+}
+
+.checkout-section-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+  margin-bottom: 20px !important;
+}
+
+.checkout-table {
+  border-collapse: collapse;
+}
+
+.checkout-table-header th {
+  background: #F8F8FA;
+  font-size: 13px;
+  font-weight: 600;
+  color: #263957;
+}
+
+.checkout-table td {
+  font-size: 13px;
+  color: #584049;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.checkout-product-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+}
+
+.checkout-product-total {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+}
+
+/* =====================================
+   ORDER SUMMARY - FIGMA DESIGN
+===================================== */
+
+.checkout-right-column {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Main Card */
+
+.checkout-summary {
+  width: 378.67px;
+  max-width: 100%;
+  min-height: 569.64px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Header */
+
+.order-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.order-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkout-summary-title {
+  font-family: Inter, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 28px !important;
+  color: #141B2B !important;
+  margin: 0 !important;
+}
+
+.items-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9299A5;
+}
+
+.order-edit {
+  font-family: Inter, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 16px !important;
+  color: #D81B8C !important;
+  cursor: pointer;
+}
+
+/* Pink Divider */
+
+.pink-divider {
+  width: 100%;
+  height: 1px;
+  min-height: 1px;
+  background: #F1D5E7;
+  margin: 12px 0;
+}
+
+/* =====================================
+   SUMMARY PRODUCTS - VERTICAL CARDS
+===================================== */
+
+.summary-products {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100%;
+  margin: 12px 0;
+}
+
+/* Each Product Card */
+
+.summary-product {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px;
+  width: 100%;
+  min-height: 88px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Product Image */
+
+.summary-product-image {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F8FA;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.summary-product-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  padding: 4px;
+
+}
+
+/* Quantity Badge */
+
+.product-count-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #141B2B;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Product Information */
+
+.summary-product-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.summary-product-name {
+  font-family: Inter, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 19px !important;
+  color: #141B2B !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-product-description {
+  font-family: Inter, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 16px !important;
+  color: #9299A5 !important;
+}
+
+.summary-product-price {
+  font-family: Inter, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 20px !important;
+  color: #141B2B !important;
+}
+
+/* =====================================
+   DISCOUNT SECTION
+===================================== */
+
+.discount-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.discount-title {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #141B2B !important;
+}
+
+.discount-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.discount-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.discount-input .MuiOutlinedInput-root {
+  width: 100%;
+  height: 38.41px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.discount-input .MuiOutlinedInput-notchedOutline {
+  border-color: #E5E7EB;
+}
+
+.discount-apply-btn {
+  width: 71px;
+  min-width: 71px !important;
+  height: 38px;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: #9CA3AF !important;
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+/* =====================================
+   PRICE DETAILS
+===================================== */
+
+.order-price-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.price-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-detail-label {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #584049 !important;
+}
+
+.price-detail-value {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #141B2B !important;
+}
+
+.free-value {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #2E9D68 !important;
+}
+
+/* Total */
+
+.total-row {
+  padding-top: 12px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.total-label {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #141B2B !important;
+}
+
+.total-value {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 32px !important;
+  color: #D81B8C !important;
+}
+
+.tax-note {
+  font-size: 11px !important;
+  color: #9299A5 !important;
+}
+
+/* ==============================
+   Old Summary Styles
+============================== */
+
+.checkout-divider {
+  border-color: #E5E7EB !important;
+  margin: 16px 0 !important;
+}
+
+.checkout-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.checkout-secondary-text {
+  font-size: 14px !important;
+  color: #9299A5;
+}
+
+.checkout-summary-value {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #263957;
+}
+
+.checkout-total-label {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+}
+
+.checkout-total-value {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #D81B8C;
+}
+
+.checkout-payment-title {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #141B2B;
+  margin-bottom: 12px !important;
+}
+
+.checkout-payment-options {
+  margin-bottom: 20px;
+}
+
+.checkout-payment-options .MuiToggleButton-root {
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-color: #E5E7EB;
+  color: #263957;
+}
+
+.checkout-payment-options .Mui-selected {
+  background: #FCE7F3 !important;
+  color: #D81B8C !important;
+  border-color: #D81B8C !important;
+}
+
+.checkout-pay-button {
+  height: 52px;
+  border-radius: 8px !important;
+  background: #D81B8C !important;
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+}
+
+.checkout-pay-button:hover {
+  background: #B91677 !important;
+}
+
+/* ==============================
+   Responsive
+============================== */
+
+@media (max-width: 1000px) {
+  .checkout-content {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+  }
+
+  .shipping-address {
+    height: auto;
+  }
+
+  .checkout-summary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 20px 16px;
+  }
+
+  .checkout-content {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-left-column,
+  .checkout-right-column {
+    width: 100%;
+  }
+
+  .checkout-breadcrumb {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .checkout-steps {
+    gap: 8px;
+  }
+
+  .checkout-step-description {
+    display: none;
+  }
+
+  .shipping-address {
+    padding: 16px;
+    height: auto;
+  }
+
+  .checkout-summary {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .city-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-title {
+    font-size: 26px !important;
+  }
+
+  .saved-address-content {
+    align-items: flex-start;
+  }
+
+  .checkout-security {
+    display: none;
+  }
+
+  .summary-product-image {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+  }
+
+  .summary-product-name {
+    font-size: 13px !important;
+  }
+
+  .buyer-assurance-card {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+/* =====================================
+   SHOPORA BUYER ASSURANCE
+===================================== */
+
+.buyer-assurance-card {
+  width: 378.67px;
+  max-width: 100%;
+  min-height: 206.43px;
+  padding: 16px !important;
+  box-sizing: border-box;
+
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+
+  background: #FAFAFA !important;
+  border: 1px solid #E7E2D9 !important;
+  border-radius: 12px !important;
+
+  box-shadow: 0px 4px 12px rgba(38, 57, 87, 0.06) !important;
+}
+
+/* Main Title */
+
+.buyer-assurance-card .buyer-assurance-title {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 2px;
+}
+
+.buyer-assurance-card .buyer-assurance-title .MuiTypography-root {
+  font-family: Inter, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+  color: #263957 !important;
+}
+
+.buyer-assurance-card .buyer-assurance-check-icon {
+  font-size: 25px !important;
+  color: #D81B8C !important;
+  flex-shrink: 0;
+}
+
+/* Assurance Items */
+
+.buyer-assurance-card .assurance-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Green Icon Background */
+
+.buyer-assurance-card .assurance-icon-box {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  flex-shrink: 0;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: #E7F5EC !important;
+  border-radius: 8px !important;
+}
+
+.buyer-assurance-card .assurance-icon-box .MuiSvgIcon-root {
+  font-size: 21px !important;
+  color: #39A879 !important;
+}
+
+/* Text Content */
+
+.buyer-assurance-card .assurance-content {
+  flex: 1;
+  min-width: 0;
+
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.buyer-assurance-card .assurance-item-title {
+  margin: 0 !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 18px !important;
+  color: #263957 !important;
+}
+
+.buyer-assurance-card .assurance-item-description {
+  margin: 0 !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 15px !important;
+  color: #9299A5 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .buyer-assurance-card {
+    width: 100%;
+    min-height: auto;
+  }
+}
