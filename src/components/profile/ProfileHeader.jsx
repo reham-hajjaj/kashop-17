@@ -5,10 +5,13 @@ import {
 } from "@mui/material";
 
 import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
+import { useTranslation } from "react-i18next";
 
 import "./profileheader.css";
 
 function ProfileHeader() {
+  const { t } = useTranslation();
+
   return (
     <Paper
       elevation={0}
@@ -34,7 +37,7 @@ function ProfileHeader() {
           <Box className="profile-welcome-title">
 
             <Typography className="profile-welcome-text">
-              Welcome back, Alex Morgan
+              {t("profile.welcomeBack")}
             </Typography>
 
             {/* Membership Badge */}
@@ -43,7 +46,7 @@ function ProfileHeader() {
               <WorkspacePremiumOutlinedIcon />
 
               <Typography>
-                Shopora Platinum Member
+                {t("profile.membership")}
               </Typography>
 
             </Box>
@@ -52,22 +55,22 @@ function ProfileHeader() {
           {/* Email and Membership Date */}
           <Typography className="profile-welcome-details">
 
-  <Box component="span">
-    alex.morgan@lifestylemail.com
-  </Box>
+            <Box component="span">
+              alex.morgan@lifestylemail.com
+            </Box>
 
-  <Box
-    component="span"
-    className="profile-details-separator"
-  >
-    ·
-  </Box>
+            <Box
+              component="span"
+              className="profile-details-separator"
+            >
+              ·
+            </Box>
 
-  <Box component="span">
-    Member since November 2022
-  </Box>
+            <Box component="span">
+              {t("profile.memberSince")}
+            </Box>
 
-</Typography>
+          </Typography>
         </Box>
       </Box>
 
@@ -82,7 +85,7 @@ function ProfileHeader() {
           </Typography>
 
           <Typography className="profile-stat-label">
-            Total Orders
+            {t("profile.totalOrders")}
           </Typography>
 
         </Box>
@@ -95,7 +98,7 @@ function ProfileHeader() {
           </Typography>
 
           <Typography className="profile-stat-label">
-            Reward Points
+            {t("profile.rewardPoints")}
           </Typography>
 
         </Box>
@@ -108,10 +111,11 @@ function ProfileHeader() {
           </Typography>
 
           <Typography className="profile-stat-label">
-            Saved Places
+            {t("profile.savedPlaces")}
           </Typography>
 
         </Box>
+
       </Box>
     </Paper>
   );

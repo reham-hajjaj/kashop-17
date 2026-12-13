@@ -13,13 +13,17 @@ import {
   Chip,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
+
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import SecurityOutlinedIcon from "@mui/icons-material/SecurityOutlined";
 
-function ProfilePersonalInformation () {
+function ProfilePersonalInformation() {
+  const { t } = useTranslation();
+
   const fieldStyle = {
     "& .MuiOutlinedInput-root": {
       height: "43px",
@@ -62,12 +66,12 @@ function ProfilePersonalInformation () {
             color: "text.primary",
           }}
         >
-          Personal Information
+          {t("profile.personalInformation")}
         </Typography>
 
         <Chip
           icon={<LockOutlinedIcon />}
-          label="Encrypted Data"
+          label={t("profile.encryptedData")}
           size="small"
           sx={{
             height: "24px",
@@ -87,36 +91,36 @@ function ProfilePersonalInformation () {
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography fontSize="11px" color="text.secondary" mb={0.7}>
-            First Name
+            {t("profile.firstName")}
           </Typography>
           <TextField
             fullWidth
             size="small"
-            placeholder="First Name"
+            placeholder={t("profile.firstName")}
             sx={fieldStyle}
           />
         </Grid>
 
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography fontSize="11px" color="text.secondary" mb={0.7}>
-            Last Name
+            {t("profile.lastName")}
           </Typography>
           <TextField
             fullWidth
             size="small"
-            placeholder="Last Name"
+            placeholder={t("profile.lastName")}
             sx={fieldStyle}
           />
         </Grid>
 
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography fontSize="11px" color="text.secondary" mb={0.7}>
-            Email Address
+            {t("profile.emailAddress")}
           </Typography>
           <TextField
             fullWidth
             size="small"
-            placeholder="Email Address"
+            placeholder={t("profile.emailAddress")}
             sx={fieldStyle}
             slotProps={{
               input: {
@@ -132,12 +136,12 @@ function ProfilePersonalInformation () {
 
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography fontSize="11px" color="text.secondary" mb={0.7}>
-            Phone Number
+            {t("profile.phoneNumber")}
           </Typography>
           <TextField
             fullWidth
             size="small"
-            placeholder="Phone Number"
+            placeholder={t("profile.phoneNumber")}
             sx={fieldStyle}
             slotProps={{
               input: {
@@ -153,12 +157,12 @@ function ProfilePersonalInformation () {
 
         <Grid size={{ xs: 12, md: 4 }}>
           <Typography fontSize="11px" color="text.secondary" mb={0.7}>
-            Date of Birth
+            {t("profile.dateOfBirth")}
           </Typography>
           <TextField
             fullWidth
             size="small"
-            placeholder="Date of Birth"
+            placeholder={t("profile.dateOfBirth")}
             sx={fieldStyle}
             slotProps={{
               input: {
@@ -184,7 +188,7 @@ function ProfilePersonalInformation () {
           color="text.primary"
           mb={1.5}
         >
-          Password & Authentication
+          {t("profile.passwordAuthentication")}
         </Typography>
 
         <Box
@@ -211,10 +215,10 @@ function ProfilePersonalInformation () {
                 fontWeight={600}
                 color="text.primary"
               >
-                Password
+                {t("profile.password")}
               </Typography>
               <Typography fontSize="11px" color="text.secondary">
-                Keep your account secure with a strong password.
+                {t("profile.passwordDescription")}
               </Typography>
             </Box>
           </Stack>
@@ -230,7 +234,7 @@ function ProfilePersonalInformation () {
               color: "primary.main",
             }}
           >
-            Update Password
+            {t("profile.updatePassword")}
           </Button>
         </Box>
       </Box>
@@ -246,7 +250,7 @@ function ProfilePersonalInformation () {
           color="text.primary"
           mb={1}
         >
-          Communication & Subscriptions
+          {t("profile.communicationSubscriptions")}
         </Typography>
 
         <Typography
@@ -254,7 +258,7 @@ function ProfilePersonalInformation () {
           color="text.secondary"
           mb={2}
         >
-          Manage how you receive updates and exclusive offers.
+          {t("profile.communicationDescription")}
         </Typography>
 
         <Stack spacing={1}>
@@ -262,7 +266,7 @@ function ProfilePersonalInformation () {
             control={<Checkbox size="small" defaultChecked />}
             label={
               <Typography fontSize="12px" color="text.primary">
-                Real-Time Order & Logistics Alerts
+                {t("profile.orderLogisticsAlerts")}
               </Typography>
             }
           />
@@ -271,7 +275,7 @@ function ProfilePersonalInformation () {
             control={<Checkbox size="small" defaultChecked />}
             label={
               <Typography fontSize="12px" color="text.primary">
-                Exclusive Member Offers & Private Drops
+                {t("profile.memberOffers")}
               </Typography>
             }
           />
@@ -280,7 +284,7 @@ function ProfilePersonalInformation () {
             control={<Checkbox size="small" />}
             label={
               <Typography fontSize="12px" color="text.primary">
-                Shoppers Tech & Electronics Weekly Digest
+                {t("profile.weeklyDigest")}
               </Typography>
             }
           />
@@ -309,7 +313,7 @@ function ProfilePersonalInformation () {
             textTransform: "none",
           }}
         >
-          Cancel
+          {t("profile.cancel")}
         </Button>
 
         <Button
@@ -329,11 +333,11 @@ function ProfilePersonalInformation () {
             },
           }}
         >
-          Save Changes
+          {t("profile.saveChanges")}
         </Button>
       </Stack>
     </Paper>
   );
 }
 
-export default ProfilePersonalInformation ;
+export default ProfilePersonalInformation;

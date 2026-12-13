@@ -8,24 +8,28 @@ import {
   Divider,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
+
 import HeadphonesOutlinedIcon from "@mui/icons-material/HeadphonesOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 
 function ProfileOrderPreview() {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
-    width: "100%",
-    height: "fit-content",
-    boxSizing: "border-box",
-    p: 2.5,
-    borderRadius: 2,
-    border: 1,
-    borderColor: "divider",
-    bgcolor: "background.paper",
-  }}
+        width: "100%",
+        height: "fit-content",
+        boxSizing: "border-box",
+        p: 2.5,
+        borderRadius: 2,
+        border: 1,
+        borderColor: "divider",
+        bgcolor: "background.paper",
+      }}
     >
       {/* Header */}
       <Stack
@@ -46,7 +50,7 @@ function ProfileOrderPreview() {
               mb: 0.5,
             }}
           >
-            ACTIVE DISPATCH
+            {t("profile.activeDispatch")}
           </Typography>
 
           <Typography
@@ -56,13 +60,13 @@ function ProfileOrderPreview() {
               color: "text.primary",
             }}
           >
-            Recent Order Preview
+            {t("profile.recentOrderPreview")}
           </Typography>
         </Box>
 
         <Stack direction="row" alignItems="center" spacing={1}>
           <Chip
-            label="In Transit"
+            label={t("profile.inTransit")}
             size="small"
             sx={{
               bgcolor: "rgba(193,60,152,0.12)",
@@ -77,7 +81,7 @@ function ProfileOrderPreview() {
           <Typography
             sx={{ fontSize: "11px", color: "text.secondary" }}
           >
-            Order #SHP-80241
+            {t("profile.orderNumber", { number: "SHP-80241" })}
           </Typography>
         </Stack>
       </Stack>
@@ -118,7 +122,7 @@ function ProfileOrderPreview() {
               letterSpacing: 0.5,
             }}
           >
-            AUDIO & ELECTRONICS
+            {t("profile.audioElectronics")}
           </Typography>
 
           <Typography
@@ -129,7 +133,7 @@ function ProfileOrderPreview() {
               mb: 0.5,
             }}
           >
-            Aura Pro Noise-Canceling Headphones
+            {t("profile.headphonesName")}
           </Typography>
 
           <Typography
@@ -138,7 +142,9 @@ function ProfileOrderPreview() {
               color: "text.secondary",
             }}
           >
-            Color: Matte Platinum &nbsp; • &nbsp; Qty: 1
+            {t("profile.productColor")}: {t("profile.mattePlatinum")}
+            &nbsp; • &nbsp;
+            {t("profile.quantity")}: 1
             &nbsp; • &nbsp; $349.00
           </Typography>
         </Box>
@@ -169,7 +175,7 @@ function ProfileOrderPreview() {
               },
             }}
           >
-            Track Package
+            {t("profile.trackPackage")}
           </Button>
 
           <Button
@@ -183,7 +189,7 @@ function ProfileOrderPreview() {
               fontWeight: 600,
             }}
           >
-            Details
+            {t("profile.details")}
           </Button>
         </Stack>
       </Stack>
@@ -206,7 +212,7 @@ function ProfileOrderPreview() {
             color: "text.secondary",
           }}
         >
-          Estimated delivery:
+          {t("profile.estimatedDelivery")}
         </Typography>
 
         <Typography
@@ -216,7 +222,7 @@ function ProfileOrderPreview() {
             color: "text.primary",
           }}
         >
-          Tomorrow by 3:00 PM
+          {t("profile.tomorrowDelivery")}
         </Typography>
       </Stack>
     </Box>

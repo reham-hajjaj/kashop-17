@@ -4,9 +4,12 @@ import {
   LinearProgress,
 } from "@mui/material";
 
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import { useTranslation } from "react-i18next";
+import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 
 function ProfileTierProgress() {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -35,7 +38,7 @@ function ProfileTierProgress() {
           borderRadius: "6px",
         }}
       >
-        <EmojiEventsIcon 
+        <EmojiEventsIcon
           sx={{
             fontSize: "24.33px",
             color: "#C13C98",
@@ -63,7 +66,7 @@ function ProfileTierProgress() {
             color: "#263957",
           }}
         >
-          Tier Progress
+          {t("profile.tierProgress")}
         </Typography>
 
         {/* Description */}
@@ -75,9 +78,7 @@ function ProfileTierProgress() {
             color: "#9299A5",
           }}
         >
-          80 points remaining to unlock
-          complimentary express courier
-          shipping worldwide.
+          {t("profile.tierProgressDescription")}
         </Typography>
 
         {/* Progress Bar */}
