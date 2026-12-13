@@ -66,7 +66,64 @@
     "paymentMethod": "Payment Method",
     "visa": "Visa",
     "cash": "Cash",
-    "payNow": "Pay Now"
+    "payNow": "Pay Now",
+    "title": "Checkout",
+    "cart": "Cart",
+    "confirmation": "Confirmation",
+    "sslEncryption": "256-bit SSL Encryption",
+
+    "shippingAddress": "Shipping Address",
+    "shippingInformation": "Your shipping information",
+    "deliveryMethod": "Delivery Method",
+    "deliveryDescription": "Courier speeds & insurance",
+    "paymentReview": "Payment & Review",
+    "paymentDescription": "Card, Digital Wallet, or Cash",
+    "step": "Step",
+    "of": "of",
+
+    "savedProfileDelivery": "SAVED PROFILE DELIVERY",
+    "manageAddresses": "Manage Addresses",
+    "default": "Default",
+    "change": "Change",
+
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "streetAddress": "Street Address",
+    "enterStreetAddress": "Enter street address",
+    "apartment": "Apartment, Suite, Unit",
+    "optional": "Optional",
+    "city": "City",
+    "stateProvince": "State / Province",
+    "zipCode": "ZIP / Postal Code",
+    "phoneNumber": "Phone Number",
+    "phoneHelper": "Required for delivery notifications and order updates.",
+
+    "saveAddress": "Save this address to my Shopora address book",
+    "billingSameAsShipping": "Billing address is identical to shipping address",
+
+    
+    "items": "Items",
+    "edit": "Edit",
+    "discountCode": "Discount or Gift Code",
+    "discountPlaceholder": "Enter discount code",
+    "apply": "Apply",
+    "shipping": "Shipping",
+    "free": "FREE",
+    "estimatedTax": "Estimated Sales Tax (8%)",
+    "taxNote": "Includes estimated taxes and shipping insurance",
+    "customsInsurance": "Includes all regional customs & insurance",
+
+    "buyerAssurance": "Shopora Buyer Assurance",
+
+    "returnsTitle": "30-Day Hassle-Free Returns:",
+    "returnsDescription": "Prepaid labels provided for effortless direct return exchange.",
+
+    "warrantyTitle": "Official Manufacturer Warranty:",
+    "warrantyDescription": "100% genuine factory warranty coverage active at delivery.",
+
+    "conciergeTitle": "24/7 Priority Concierge:",
+    "conciergeDescription": "Live support agents via chat or private phone link."
+  
   },
   "profile": {
     "title": "My Profile",

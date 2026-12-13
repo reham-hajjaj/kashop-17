@@ -2,6 +2,7 @@ import { useState } from "react";
 import useCart from "../../hooks/useCart";
 import useCheckout from "../../hooks/useCheckout";
 import { useTranslation } from "react-i18next";
+
 import AutorenewIcon from "@mui/icons-material/Autorenew";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import SupportAgentIcon from "@mui/icons-material/SupportAgent";
@@ -60,18 +61,20 @@ function Checkout() {
       {/* Breadcrumb */}
       <Box className="checkout-breadcrumb">
         <Box className="breadcrumb-links">
-          <Typography>Cart</Typography>
+          <Typography>{t("checkout.cart")}</Typography>
           <Typography>/</Typography>
           <Typography className="breadcrumb-active">
-            Checkout
+            {t("checkout.title")}
           </Typography>
           <Typography>/</Typography>
-          <Typography>Confirmation</Typography>
+          <Typography>{t("checkout.confirmation")}</Typography>
         </Box>
 
         <Box className="checkout-security">
           <span>🔒</span>
-          <Typography>256-bit SSL Encryption</Typography>
+          <Typography>
+            {t("checkout.sslEncryption")}
+          </Typography>
         </Box>
       </Box>
 
@@ -83,30 +86,30 @@ function Checkout() {
         <Box className="checkout-step">
           <Box className="checkout-step-number active">1</Box>
           <Typography className="checkout-step-title">
-            Shipping Address
+            {t("checkout.shippingAddress")}
           </Typography>
           <Typography className="checkout-step-description">
-            Your shipping information
+            {t("checkout.shippingInformation")}
           </Typography>
         </Box>
 
         <Box className="checkout-step">
           <Box className="checkout-step-number">2</Box>
           <Typography className="checkout-step-title">
-            Delivery Method
+            {t("checkout.deliveryMethod")}
           </Typography>
           <Typography className="checkout-step-description">
-            Courier speeds & insurance
+            {t("checkout.deliveryDescription")}
           </Typography>
         </Box>
 
         <Box className="checkout-step">
           <Box className="checkout-step-number">3</Box>
           <Typography className="checkout-step-title">
-            Payment & Review
+            {t("checkout.paymentReview")}
           </Typography>
           <Typography className="checkout-step-description">
-            Card, Digital Wallet, or Cash
+            {t("checkout.paymentDescription")}
           </Typography>
         </Box>
 
@@ -125,12 +128,12 @@ function Checkout() {
               <Box className="shipping-title">
                 <Box className="step-number">1</Box>
                 <Typography className="shipping-heading">
-                  Shipping Address
+                  {t("checkout.shippingAddress")}
                 </Typography>
               </Box>
 
               <Typography className="step-label">
-                Step 1 of 3
+                {t("checkout.stepOfThree")}
               </Typography>
             </Box>
 
@@ -139,11 +142,11 @@ function Checkout() {
 
               <Box className="saved-address-header">
                 <Typography className="saved-address-label">
-                  SAVED PROFILE DELIVERY
+                  {t("checkout.savedProfileDelivery")}
                 </Typography>
 
                 <Button className="manage-address-btn">
-                  Manage Addresses
+                  {t("checkout.manageAddresses")}
                 </Button>
               </Box>
 
@@ -153,7 +156,7 @@ function Checkout() {
                   <Typography className="saved-name">
                     Alex Morgan
                     <span className="default-badge">
-                      Default
+                      {t("checkout.default")}
                     </span>
                   </Typography>
 
@@ -168,7 +171,7 @@ function Checkout() {
                 </Box>
 
                 <Button className="change-address-btn">
-                  Change
+                  {t("checkout.change")}
                 </Button>
 
               </Box>
@@ -179,64 +182,85 @@ function Checkout() {
 
               <Box className="form-row">
                 <Box className="form-field">
-                  <Typography>First Name *</Typography>
-                  <TextField fullWidth placeholder="First Name" />
+                  <Typography>{t("checkout.firstName")} *</Typography>
+                  <TextField
+                    fullWidth
+                    placeholder={t("checkout.firstName")}
+                  />
                 </Box>
 
                 <Box className="form-field">
-                  <Typography>Last Name *</Typography>
-                  <TextField fullWidth placeholder="Last Name" />
+                  <Typography>{t("checkout.lastName")} *</Typography>
+                  <TextField
+                    fullWidth
+                    placeholder={t("checkout.lastName")}
+                  />
                 </Box>
               </Box>
 
               <Box className="form-field">
-                <Typography>Street Address *</Typography>
+                <Typography>{t("checkout.streetAddress")} *</Typography>
                 <TextField
                   fullWidth
-                  placeholder="Enter street address"
+                  placeholder={t("checkout.enterStreetAddress")}
                 />
               </Box>
 
               <Box className="form-field">
-                <Typography>Apartment, Suite, Unit</Typography>
-                <TextField fullWidth placeholder="Optional" />
+                <Typography>{t("checkout.apartment")}</Typography>
+                <TextField
+                  fullWidth
+                  placeholder={t("checkout.optional")}
+                />
               </Box>
 
               <Box className="form-row city-row">
                 <Box className="form-field">
-                  <Typography>City *</Typography>
-                  <TextField fullWidth placeholder="City" />
+                  <Typography>{t("checkout.city")} *</Typography>
+                  <TextField
+                    fullWidth
+                    placeholder={t("checkout.city")}
+                  />
                 </Box>
 
                 <Box className="form-field">
-                  <Typography>State / Province *</Typography>
-                  <TextField fullWidth placeholder="State" />
+                  <Typography>{t("checkout.state")} *</Typography>
+                  <TextField
+                    fullWidth
+                    placeholder={t("checkout.state")}
+                  />
                 </Box>
 
                 <Box className="form-field">
-                  <Typography>ZIP / Postal Code *</Typography>
-                  <TextField fullWidth placeholder="ZIP Code" />
+                  <Typography>{t("checkout.zipCode")} *</Typography>
+                  <TextField
+                    fullWidth
+                    placeholder={t("checkout.zipCode")}
+                  />
                 </Box>
               </Box>
 
               <Box className="form-field">
-                <Typography>Phone Number *</Typography>
-                <TextField fullWidth placeholder="Phone Number" />
+                <Typography>{t("checkout.phoneNumber")} *</Typography>
+                <TextField
+                  fullWidth
+                  placeholder={t("checkout.phoneNumber")}
+                />
 
                 <Typography className="phone-helper">
-                  Required for delivery notifications and order updates.
+                  {t("checkout.phoneHelper")}
                 </Typography>
               </Box>
 
               <Box className="shipping-checkboxes">
                 <FormControlLabel
                   control={<Checkbox />}
-                  label="Save this address to my Shopora address book"
+                  label={t("checkout.saveAddress")}
                 />
 
                 <FormControlLabel
                   control={<Checkbox />}
-                  label="Billing address is identical to shipping address"
+                  label={t("checkout.sameBillingAddress")}
                 />
               </Box>
 
@@ -315,92 +339,84 @@ function Checkout() {
 
               <Box className="order-summary-heading">
                 <Typography className="checkout-summary-title">
-                  Order Summary
+                  {t("checkout.orderSummary")}
                 </Typography>
 
                 <Box className="items-badge">
-                  {data?.items?.length || 0} Items
+                  {data?.items?.length || 0} {t("checkout.items")}
                 </Box>
               </Box>
 
               <Typography className="order-edit">
-                Edit
+                {t("checkout.edit")}
               </Typography>
 
             </Box>
 
             <Box className="pink-divider" />
 
-            {/* Products */}
+            {/* Products - Design Only */}
             <Box className="summary-products">
 
-              {data?.items?.map((item, index) => (
-                <Box
-                  className="summary-product"
-                  key={item.productId}
-                >
-
-                 {/* Products - Design Only */}
-<Box className="summary-products">
-
-  <Box className="summary-product">
-    <Box className="summary-product-image">
-      <img src="/images/ibad.png" alt="Product" />
-    </Box>
-    <Box className="summary-product-details">
-      <Typography className="summary-product-name">
-     Apex Fold Pro 5G Phone
-      </Typography>
-      <Typography className="summary-product-description">
-      Midnight Black • 256GB
-      </Typography>
-      <Typography className="summary-product-price">
-     $1,199.00
-      </Typography>
-    </Box>
-  </Box>
-
-  <Box className="summary-product">
-    <Box className="summary-product-image">
-      <img src="/images/uma.png" alt="Product" />
-    </Box>
-    <Box className="summary-product-details">
-      <Typography className="summary-product-name">
-       
-      </Typography>
-      <Typography className="summary-product-description">
-        Matte Gray • ANC Enabled
-      </Typography>
-      <Typography className="summary-product-price">
-       $299.00
-      </Typography>
-    </Box>
-  </Box>
-
-  <Box className="summary-product">
-    <Box className="summary-product-image">
-      <img src="/images/jen.png" alt="Product" />
-    </Box>
-    <Box className="summary-product-details">
-      <Typography className="summary-product-name">
-     Merino Wool Minimalist Overshirt
-      </Typography>
-      <Typography className="summary-product-description">
-      Deep Navy • Size M (Qty 2)
-      </Typography>
-      <Typography className="summary-product-price">
-     $256.00
-      </Typography>
-    </Box>
-  </Box>
-
-</Box>
-
-               
-                 
-
+              <Box className="summary-product">
+                <Box className="summary-product-image">
+                  <img src="/images/ibad.png" alt="Product" />
                 </Box>
-              ))}
+
+                <Box className="summary-product-details">
+                  <Typography className="summary-product-name">
+                    {t("checkout.productPhone")}
+                  </Typography>
+
+                  <Typography className="summary-product-description">
+                    {t("checkout.phoneDescription")}
+                  </Typography>
+
+                  <Typography className="summary-product-price">
+                    $1,199.00
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Box className="summary-product">
+                <Box className="summary-product-image">
+                  <img src="/images/uma.png" alt="Product" />
+                </Box>
+
+                <Box className="summary-product-details">
+                  <Typography className="summary-product-name">
+                    {t("checkout.productHeadphones")}
+                  </Typography>
+
+                  <Typography className="summary-product-description">
+                    {t("checkout.headphonesDescription")}
+                  </Typography>
+
+                  <Typography className="summary-product-price">
+                    $299.00
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Box className="summary-product">
+                <Box className="summary-product-image">
+                  <img src="/images/jen.png" alt="Product" />
+                </Box>
+
+                <Box className="summary-product-details">
+                  <Typography className="summary-product-name">
+                    {t("checkout.productOvershirt")}
+                  </Typography>
+
+                  <Typography className="summary-product-description">
+                    {t("checkout.overshirtDescription")}
+                  </Typography>
+
+                  <Typography className="summary-product-price">
+                    $256.00
+                  </Typography>
+                </Box>
+              </Box>
 
             </Box>
 
@@ -410,7 +426,7 @@ function Checkout() {
             <Box className="discount-section">
 
               <Typography className="discount-title">
-                Discount or Gift Code
+                {t("checkout.discountCode")}
               </Typography>
 
               <Box className="discount-row">
@@ -422,7 +438,7 @@ function Checkout() {
                 />
 
                 <Button className="discount-apply-btn">
-                  Apply
+                  {t("checkout.apply")}
                 </Button>
 
               </Box>
@@ -436,7 +452,7 @@ function Checkout() {
 
               <Box className="price-detail-row">
                 <Typography className="price-detail-label">
-                  Subtotal
+                  {t("checkout.subtotal")}
                 </Typography>
 
                 <Typography className="price-detail-value">
@@ -449,17 +465,17 @@ function Checkout() {
 
               <Box className="price-detail-row">
                 <Typography className="price-detail-label">
-                  Shipping ⓘ
+                  {t("checkout.shipping")} ⓘ
                 </Typography>
 
                 <Typography className="free-value">
-                  FREE
+                  {t("checkout.free")}
                 </Typography>
               </Box>
 
               <Box className="price-detail-row">
                 <Typography className="price-detail-label">
-                  Estimated Sales Tax (8%)
+                  {t("checkout.estimatedTax")}
                 </Typography>
 
                 <Typography className="price-detail-value">
@@ -472,16 +488,19 @@ function Checkout() {
 
               <Box className="price-detail-row total-row">
                 <Typography className="total-label">
-                  Total
+                  {t("checkout.total")}
                 </Typography>
 
                 <Typography className="total-value">
-                 $1,894.32
+                  ${total.toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
                 </Typography>
               </Box>
 
               <Typography className="tax-note">
-                Includes estimated taxes and shipping insurance
+                {t("checkout.taxNote")}
               </Typography>
 
             </Box>
@@ -490,7 +509,7 @@ function Checkout() {
 
             {/* Payment Method */}
             <Typography className="checkout-payment-title">
-              Payment Method
+              {t("checkout.paymentMethod")}
             </Typography>
 
             <ToggleButtonGroup
@@ -505,11 +524,11 @@ function Checkout() {
               className="checkout-payment-options"
             >
               <ToggleButton value="visa">
-                Visa
+                {t("checkout.visa")}
               </ToggleButton>
 
               <ToggleButton value="cash">
-                Cash
+                {t("checkout.cash")}
               </ToggleButton>
             </ToggleButtonGroup>
 
@@ -520,12 +539,12 @@ function Checkout() {
               className="checkout-pay-button"
               onClick={() => checkout({ paymentMethod })}
             >
-              Pay Now
+              {t("checkout.payNow")}
             </Button>
 
             {/* Payment Logos */}
             <Box className="checkout-payment-logos">
-              Includes all regional customs & insurance
+              {t("checkout.customsInsurance")}
             </Box>
 
           </Paper>
@@ -540,7 +559,7 @@ function Checkout() {
               <VerifiedIcon className="buyer-assurance-check-icon" />
 
               <Typography>
-                Shopora Buyer Assurance
+                {t("checkout.buyerAssurance")}
               </Typography>
             </Box>
 
@@ -552,11 +571,11 @@ function Checkout() {
 
               <Box className="assurance-content">
                 <Typography className="assurance-item-title">
-                  30-Day Hassle-Free Returns:
+                  {t("checkout.returnsTitle")}
                 </Typography>
 
                 <Typography className="assurance-item-description">
-                  Prepaid labels provided for effortless direct return exchange.
+                  {t("checkout.returnsDescription")}
                 </Typography>
               </Box>
             </Box>
@@ -569,11 +588,11 @@ function Checkout() {
 
               <Box className="assurance-content">
                 <Typography className="assurance-item-title">
-                  Official Manufacturer Warranty:
+                  {t("checkout.warrantyTitle")}
                 </Typography>
 
                 <Typography className="assurance-item-description">
-                  100% genuine factory warranty coverage active at delivery.
+                  {t("checkout.warrantyDescription")}
                 </Typography>
               </Box>
             </Box>
@@ -586,11 +605,11 @@ function Checkout() {
 
               <Box className="assurance-content">
                 <Typography className="assurance-item-title">
-                  24/7 Priority Concierge:
+                  {t("checkout.conciergeTitle")}
                 </Typography>
 
                 <Typography className="assurance-item-description">
-                  Live support agents via chat or private phone link.
+                  {t("checkout.conciergeDescription")}
                 </Typography>
               </Box>
             </Box>

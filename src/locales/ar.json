@@ -52,8 +52,72 @@
     "paymentMethod": "طريقة الدفع",
     "visa": "فيزا",
     "cash": "نقداً",
-    "payNow": "ادفع الآن"
+    "payNow": "ادفع الآن",
+ 
+    "cart": "سلة التسوق",
+    "confirmation": "تأكيد الطلب",
+    "sslEncryption": "تشفير SSL آمن بقوة 256 بت",
+
+    "shippingAddress": "عنوان الشحن",
+    "shippingInformation": "معلومات الشحن الخاصة بك",
+    "deliveryMethod": "طريقة التوصيل",
+    "deliveryDescription": "سرعة التوصيل والتأمين",
+    "paymentReview": "الدفع ومراجعة الطلب",
+    "paymentDescription": "بطاقة بنكية أو محفظة رقمية أو نقداً",
+    "step": "الخطوة",
+    "of": "من",
+
+    "savedProfileDelivery": "عنوان التوصيل المحفوظ",
+    "manageAddresses": "إدارة العناوين",
+    "default": "افتراضي",
+    "change": "تغيير",
+
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "streetAddress": "عنوان الشارع",
+    "enterStreetAddress": "أدخل عنوان الشارع",
+    "apartment": "الشقة أو الجناح أو الوحدة",
+    "optional": "اختياري",
+    "city": "المدينة",
+    "stateProvince": "الولاية / المحافظة",
+    "zipCode": "الرمز البريدي",
+    "phoneNumber": "رقم الهاتف",
+    "phoneHelper": "مطلوب لإشعارات التوصيل وتحديثات الطلب.",
+
+    "saveAddress": "حفظ هذا العنوان في دفتر عناوين Shopora",
+    "billingSameAsShipping": "عنوان الفواتير مطابق لعنوان الشحن",
+
+  
+    "items": "منتجات",
+    "edit": "تعديل",
+
+    "discountCode": "رمز الخصم أو بطاقة الهدية",
+    "discountPlaceholder": "أدخل رمز الخصم",
+    "apply": "تطبيق",
+
+    
+    "shipping": "الشحن",
+    "free": "مجاني",
+    "estimatedTax": "ضريبة المبيعات المقدرة (8%)",
+    "taxNote": "يشمل الضرائب المقدرة وتأمين الشحن",
+
+   
+
+    "customsInsurance": "يشمل جميع الرسوم الجمركية والتأمين الإقليمي",
+
+    "buyerAssurance": "ضمان المشتري من Shopora",
+
+    "returnsTitle": "إرجاع سهل خلال 30 يوماً:",
+    "returnsDescription": "نوفر ملصقات إرجاع مدفوعة مسبقاً لتسهيل عملية الإرجاع والاستبدال.",
+
+    "warrantyTitle": "ضمان الشركة المصنعة الرسمي:",
+    "warrantyDescription": "ضمان مصنع أصلي 100% وساري المفعول عند التسليم.",
+
+    "conciergeTitle": "خدمة دعم مميزة على مدار الساعة:",
+    "conciergeDescription": "فريق دعم مباشر عبر المحادثة أو الاتصال الهاتفي الخاص."
   },
+    
+  
   "profile": {
     "title": "ملفي الشخصي",
     "fullName": "الاسم الكامل",
