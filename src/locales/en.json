@@ -189,5 +189,54 @@
 "confirmNewPassword": "Confirm New Password",
 "passwordChanged": "Password changed successfully!",
 "updating": "Updating..."
-}
+},
+"hero": {
+  "newInStore": "NEW IN STORE",
+  "title": "Engineered for Life,",
+  "titleHighlight": " Styled for You",
+  "description": "Discover curated high-grade electronics, flagship phones, and contemporary apparel crafted for everyday living and quiet modern distinction.",
+  "exploreCollection": "Explore Collection",
+  "viewCategories": "View Categories",
+  "customerRating": "Customer Rating",
+  "twoYear": "2-Year",
+  "warranty": "Warranty",
+  "sustainable": "Sustainable",
+  "ultraLowLatency": "Ultra low-latency audio"
+},
+"featuredBundle": {
+  "badge": "CURATED SPOTLIGHT",
+  "title": "The Daily Commuter Capsule",
+  "description": "Pair the precision of Aura Pro ANC headphones with our Weatherproof Merino Shell jacket. Save $80 when bundled this week.",
+  "battery": "40-Hour Battery",
+  "waterRepellent": "Water-Repellent Wool",
+  "pouch": "Complimentary Leather Pouch",
+  "save": "Save $80",
+  "claimBundle": "Claim Bundle Package",
+  "limitedAllocation": "Limited Allocation",
+  "available": "Only 40 curated bundles available this week."
+},
+
+  "category": {
+    "label": "COLLECTIONS",
+    "title": "Curated by Category",
+    "description": "Spatial soundbars, studio monitors, wireless earbuds, and precision noise cancellation.",
+    "electronics": {
+      "count": "42 Products",
+      "title": "Electronics & Audio",
+      "description": "Smart soundbars, studio monitors, wireless earbuds, and precision noise cancellation.",
+      "button": "Browse Electronics"
+    },
+    "phones": {
+      "count": "28 Products",
+      "title": "Flagship Phones",
+      "description": "Next-gen folding phones, pro camera arrays, edge processors, and titanium chassis.",
+      "button": "Browse Phones"
+    },
+    "clothing": {
+      "count": "64 Products",
+      "title": "Modern Clothing",
+      "description": "Technical tailoring, merino knit layers, weather-resistant shells, and everyday luxury essentials.",
+      "button": "Browse Apparel"
+    }
+  }
 }

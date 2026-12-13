@@ -11,21 +11,21 @@ import {
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 
 import "./hero.css";
 
 function Hero() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <Box className="hero-section">
       <Box className="hero-layout">
-
         {/* Column 1: Text Content */}
-
         <Box className="hero-content">
           <Chip
-            label="NEW IN STORE"
+            label={t("hero.newInStore")}
             size="small"
             className="hero-chip"
           />
@@ -35,13 +35,13 @@ function Hero() {
             fontWeight={700}
             className="hero-title"
           >
-            Engineered for Life,
+            {t("hero.title")}
 
             <Box
               component="span"
               className="hero-title-highlight"
             >
-              Styled for You
+              {t("hero.titleHighlight")}
             </Box>
           </Typography>
 
@@ -49,10 +49,7 @@ function Hero() {
             color="text.secondary"
             className="hero-description"
           >
-            Discover curated high-grade electronics,
-            flagship phones, and contemporary apparel
-            crafted for everyday living and quiet modern
-            distinction.
+            {t("hero.description")}
           </Typography>
 
           <Stack
@@ -66,11 +63,11 @@ function Hero() {
               endIcon={<ArrowForwardIcon />}
               onClick={() => navigate("/products")}
             >
-              Explore Collection
+              {t("hero.exploreCollection")}
             </Button>
 
             <Button variant="outlined">
-              View Categories
+              {t("hero.viewCategories")}
             </Button>
           </Stack>
 
@@ -88,20 +85,20 @@ function Hero() {
                 variant="caption"
                 className="hero-feature-label"
               >
-                Customer Rating
+                {t("hero.customerRating")}
               </Typography>
             </Box>
 
             <Box>
               <Typography fontWeight={700}>
-                2-Year
+                {t("hero.twoYear")}
               </Typography>
 
               <Typography
                 variant="caption"
                 color="text.secondary"
               >
-                Warranty
+                {t("hero.warranty")}
               </Typography>
             </Box>
 
@@ -114,18 +111,14 @@ function Hero() {
                 variant="caption"
                 color="text.secondary"
               >
-                Sustainable
+                {t("hero.sustainable")}
               </Typography>
             </Box>
           </Stack>
         </Box>
 
         {/* Right Side: Product Gallery */}
-
         <Box className="hero-gallery">
-
-          {/* Column 2: Main Product */}
-
           <Card
             className="hero-main-card"
             sx={{
@@ -152,7 +145,7 @@ function Hero() {
                 className="hero-product-description"
                 color="text.secondary"
               >
-                Ultra low-latency audio
+                {t("hero.ultraLowLatency")}
               </Typography>
 
               <Typography className="hero-main-price">
@@ -161,12 +154,8 @@ function Hero() {
             </CardContent>
           </Card>
 
-          {/* Column 3: Two Product Cards */}
-
           <Stack className="hero-small-cards">
-
             {/* Phone Card */}
-
             <Card
               className="hero-small-card"
               sx={{
@@ -195,7 +184,6 @@ function Hero() {
             </Card>
 
             {/* Clothes Card */}
-
             <Card
               className="hero-small-card"
               sx={{
@@ -222,10 +210,8 @@ function Hero() {
                 </Typography>
               </CardContent>
             </Card>
-
           </Stack>
         </Box>
-
       </Box>
     </Box>
   );

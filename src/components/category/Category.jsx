@@ -12,9 +12,13 @@ import SmartphoneIcon from "@mui/icons-material/Smartphone";
 import CheckroomIcon from "@mui/icons-material/Checkroom";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
+import { useTranslation } from "react-i18next";
+
 import "./category.css";
 
 function Category() {
+  const { t } = useTranslation();
+
   return (
     <Box
       className="category-section"
@@ -27,11 +31,11 @@ function Category() {
       <Box className="category-header">
         <Box>
           <Typography className="category-label">
-            COLLECTIONS
+            {t("category.label")}
           </Typography>
 
           <Typography className="category-main-title">
-            Curated by Category
+            {t("category.title")}
           </Typography>
         </Box>
 
@@ -39,8 +43,7 @@ function Category() {
           className="category-main-description"
           sx={{ color: "text.secondary" }}
         >
-          Spatial soundbars, studio monitors, wireless earbuds,
-          and precision noise cancellation.
+          {t("category.description")}
         </Typography>
       </Box>
 
@@ -80,20 +83,19 @@ function Category() {
                   color: "text.secondary",
                 }}
               >
-                42 Products
+                {t("category.electronics.count")}
               </Typography>
             </Box>
 
             <Typography className="category-card-title">
-              Electronics & Audio
+              {t("category.electronics.title")}
             </Typography>
 
             <Typography
               className="category-description"
               sx={{ color: "text.secondary" }}
             >
-              Smart soundbars, studio monitors, wireless earbuds,
-              and precision noise cancellation.
+              {t("category.electronics.description")}
             </Typography>
 
             <Box
@@ -108,7 +110,7 @@ function Category() {
               endIcon={<ArrowForwardIcon />}
               sx={{ color: "primary.main" }}
             >
-              Browse Electronics
+              {t("category.electronics.button")}
             </Button>
           </Box>
         </Grid>
@@ -146,20 +148,19 @@ function Category() {
                   color: "text.secondary",
                 }}
               >
-                28 Products
+                {t("category.phones.count")}
               </Typography>
             </Box>
 
             <Typography className="category-card-title">
-              Flagship Phones
+              {t("category.phones.title")}
             </Typography>
 
             <Typography
               className="category-description"
               sx={{ color: "text.secondary" }}
             >
-              Next-gen folding phones, pro camera arrays, edge
-              processors, and titanium chassis.
+              {t("category.phones.description")}
             </Typography>
 
             <Box
@@ -174,7 +175,7 @@ function Category() {
               endIcon={<ArrowForwardIcon />}
               sx={{ color: "primary.main" }}
             >
-              Browse Phones
+              {t("category.phones.button")}
             </Button>
           </Box>
         </Grid>
@@ -212,20 +213,19 @@ function Category() {
                   color: "text.secondary",
                 }}
               >
-                64 Products
+                {t("category.clothing.count")}
               </Typography>
             </Box>
 
             <Typography className="category-card-title">
-              Modern Clothing
+              {t("category.clothing.title")}
             </Typography>
 
             <Typography
               className="category-description"
               sx={{ color: "text.secondary" }}
             >
-              Technical tailoring, merino knit layers, weather-
-              resistant shells, and everyday luxury essentials.
+              {t("category.clothing.description")}
             </Typography>
 
             <Box
@@ -240,7 +240,7 @@ function Category() {
               endIcon={<ArrowForwardIcon />}
               sx={{ color: "primary.main" }}
             >
-              Browse Apparel
+              {t("category.clothing.button")}
             </Button>
           </Box>
         </Grid>
