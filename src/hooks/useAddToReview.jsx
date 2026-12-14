@@ -3,12 +3,12 @@ import authAxiosInstance from "../api/authAxiosInstance";
 
 function useAddToReview() {
 
-  const addTOReview = async ({ productId, Rating, Comment}) => {
+  const addTOReview = async ({productId, Rating,Comment}) => {
 
     const response = await authAxiosInstance.post(
       `/Products/${productId}/reviews`,
       {
-        Rating,
+       Rating,
        Comment,
       }
     );

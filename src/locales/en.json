@@ -238,5 +238,10 @@
       "description": "Technical tailoring, merino knit layers, weather-resistant shells, and everyday luxury essentials.",
       "button": "Browse Apparel"
     }
-  }
+    
+  },
+  "categories": {
+  "title": "Explore Our Categories",
+  "subtitle": "Discover the perfect products for your lifestyle."
+}
 }

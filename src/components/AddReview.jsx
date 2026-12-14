@@ -31,8 +31,8 @@ function AddReview({productId}) {
 
     addTOReview({
       productId,
-      Rating: rating,
-      Comment: comment,
+     Rating: rating,
+       Comment: comment,
     });
   };
 

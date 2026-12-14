@@ -1,26 +1,28 @@
 import { createBrowserRouter } from "react-router";
+
 import MainLayout from "./Layouts/MainLayout.jsx";
 import AuthLayout from "./Layouts/AuthLayout.jsx";
+
 import Home from "./pages/Home/Home.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Register from "./pages/Register/Register.jsx";
 import SendCode from "./assets/SendCode/SendCode.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
 import ResetPassword from "./pages/ResetPassword/ResetPassword.jsx";
+
 import Cart from "./pages/cart/Cart.jsx";
 import Checkout from "./pages/checkout/Checkout.jsx";
+
 import ProtectedRoute from "./components/ProtectedRouter.jsx";
+
 import ProfileLayout from "./pages/profile/ProfileLayout.jsx";
 import ProfileInfo from "./components/profile/ProfileInfo.jsx";
 import ProfileOrders from "./components/profile/ProfileOrders.jsx";
 import UpdateProfile from "./components/profile/UpdateProfile.jsx";
 import ChangePassword from "./components/profile/ChangePassword.jsx";
-import Products from "./components/Products/Products.jsx";
+
 import ProductsPage from "./pages/Products/ProductsPage.jsx";
-import ProfileHeader from "./components/profile/ProfileHeader.jsx";
-import ProfileOrderPreview from "./components/profile/ProfileOrderPreview.jsx";
-import ProfileInformation from "./components/profile/ProfileInformation.jsx";
-import ProfilePersonalInformation from "./components/profile/ProfilePersonalInformation.jsx";
+import Categories from "./pages/categories/Categories.jsx";
 
 const router = createBrowserRouter([
   {
@@ -36,8 +38,12 @@ const router = createBrowserRouter([
         element: <ProductDetails />,
       },
       {
-        path:"products",
-        element:<ProductsPage/>
+        path: "products",
+        element: <ProductsPage />,
+      },
+      {
+        path: "categories",
+        element: <Categories />,
       },
       {
         element: <ProtectedRoute />,
@@ -51,45 +57,27 @@ const router = createBrowserRouter([
             element: <Checkout />,
           },
           {
-            path:"profile",
-            element:<ProfileLayout/>,
-            children:[
+            path: "profile",
+            element: <ProfileLayout />,
+            children: [
               {
-                index:true,
-                element:<ProfileInfo/>
-              },
-              {
-                path:"order",
-                element:<ProfileOrders/>
+                index: true,
+                element: <ProfileInfo />,
               },
               {
-                path:"profile",
-                element:<ProfileHeader/>
+                path: "order",
+                element: <ProfileOrders />,
               },
               {
-path:"update-profile",
-element:<UpdateProfile/>
+                path: "update-profile",
+                element: <UpdateProfile />,
               },
               {
-               path:"profile",
-element:<ProfileOrderPreview/> 
+                path: "change-password",
+                element: <ChangePassword />,
               },
-               {
-               path:"profile",
-element:<ProfilePersonalInformation/> 
-              },
-              {
-path:"profile",
-element:< ProfileInformation />
-              },
-             
-              {
-                path:"change-password",
-                element:<ChangePassword/>
-              },
-              
-            ]
-          }
+            ],
+          },
         ],
       },
     ],

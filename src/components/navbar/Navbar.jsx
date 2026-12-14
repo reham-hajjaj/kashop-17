@@ -200,7 +200,21 @@ function Navbar() {
           >
             {t("nav.productsPage")}
           </Button>
-
+ <Button
+            component={Link}
+            to="/categories"
+            sx={{
+              minWidth: 0,
+              px: 0.5,
+              fontSize: "13px",
+              color: "text.primary",
+              textTransform: "none",
+              fontWeight: 500,
+              whiteSpace: "nowrap",
+            }}
+          >
+             Categories
+          </Button>
           <Tooltip title={t("nav.carts")}>
             <IconButton
               component={Link}
