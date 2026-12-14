@@ -62,19 +62,20 @@
 }
 
 /* Email Subscribe */
-حدد
-/* Email Subscribe */
 .footer-subscribe {
-  display: flex;
+  display: flex !important;
+  flex-direction: row !important;
   align-items: center;
   gap: 8px;
   width: 314.82px;
   max-width: 100%;
+  flex-wrap: nowrap !important;
 }
 
 .footer-email {
   width: 197.15px;
-  flex: 0 0 197.15px;
+  flex: 0 1 197.15px;
+  min-width: 0;
 }
 
 .footer-email .MuiOutlinedInput-root {
@@ -88,17 +89,8 @@
 }
 
 .footer-subscribe-button {
-  width: 99.67px;
-  min-width: 99.67px;
-  height: 30.41px;
-  padding: 0;
-  border-radius: 8px;
-  font-size: 10px;
-  line-height: 1;
-  text-transform: none;
-  box-shadow: none;
-  white-space: nowrap;
   flex-shrink: 0;
+  white-space: nowrap !important;
 }
 
 .footer-subscribe-button:hover {
@@ -124,7 +116,7 @@
   align-items: center;
 }
 
-/* Responsive */
+/* Tablet */
 @media (max-width: 900px) {
   .footer {
     padding: 40px 0 20px;
@@ -135,6 +127,7 @@
   }
 }
 
+/* Mobile */
 @media (max-width: 600px) {
   .footer-bottom {
     flex-direction: column;
@@ -147,6 +140,27 @@
   }
 
   .footer-subscribe {
-    max-width: 100%;
+    width: 100%;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+
+  .footer-email {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .footer-subscribe-button {
+    flex-shrink: 0;
+    white-space: nowrap !important;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 400px) {
+  .footer-subscribe {
+    gap: 6px;
   }
 }

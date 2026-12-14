@@ -243,5 +243,26 @@
   "categories": {
   "title": "Explore Our Categories",
   "subtitle": "Discover the perfect products for your lifestyle."
+},
+"footer": {
+  "brandDescription": "Elevated retail experience curating modern lifestyle apparel, flagship smartphones, and premium electronics.",
+  "categories": "Categories",
+  "smartphones": "Smartphones & Tech",
+  "electronics": "Consumer Electronics",
+  "apparel": "Modern Apparel",
+  "newArrivals": "New Arrivals",
+  "customerCare": "Customer Care",
+  "about": "About Our Craft",
+  "trackOrders": "Track Orders",
+  "accountReturns": "Account & Returns",
+  "support": "Support Desk",
+  "stayConnected": "Stay Connected",
+  "newsletterDescription": "Receive release drops and seasonal member offers directly to your inbox.",
+  "emailPlaceholder": "Enter your email",
+  "subscribe": "Subscribe",
+  "copyright": "© 2025 Shopora Inc. All rights reserved.",
+  "privacy": "Privacy Notice",
+  "terms": "Terms of Service",
+  "cookies": "Cookie Settings"
 }
 }

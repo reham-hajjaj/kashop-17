@@ -11,9 +11,12 @@ import {
   Link,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
 import "./footer.css";
 
 function Footer() {
+  const { t } = useTranslation();
+
   return (
     <Box
       component="footer"
@@ -39,9 +42,7 @@ function Footer() {
                 color="text.secondary"
                 className="footer-description"
               >
-                Elevated retail experience curating modern
-                lifestyle apparel, flagship smartphones,
-                and premium electronics.
+                {t("footer.brandDescription")}
               </Typography>
             </Stack>
           </Grid>
@@ -50,23 +51,23 @@ function Footer() {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Stack spacing={1}>
               <Typography className="footer-title">
-                Categories
+                {t("footer.categories")}
               </Typography>
 
               <Link href="/products" className="footer-link">
-                Smartphones & Tech
+                {t("footer.smartphones")}
               </Link>
 
               <Link href="/products" className="footer-link">
-                Consumer Electronics
+                {t("footer.electronics")}
               </Link>
 
               <Link href="/products" className="footer-link">
-                Modern Apparel
+                {t("footer.apparel")}
               </Link>
 
               <Link href="/products" className="footer-link">
-                New Arrivals
+                {t("footer.newArrivals")}
               </Link>
             </Stack>
           </Grid>
@@ -75,23 +76,23 @@ function Footer() {
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
             <Stack spacing={1}>
               <Typography className="footer-title">
-                Customer Care
+                {t("footer.customerCare")}
               </Typography>
 
               <Link href="/about" className="footer-link">
-                About Our Craft
+                {t("footer.about")}
               </Link>
 
               <Link href="/profile/order" className="footer-link">
-                Track Orders
+                {t("footer.trackOrders")}
               </Link>
 
               <Link href="/profile" className="footer-link">
-                Account & Returns
+                {t("footer.accountReturns")}
               </Link>
 
               <Link href="/contact" className="footer-link">
-                Support Desk
+                {t("footer.support")}
               </Link>
             </Stack>
           </Grid>
@@ -100,7 +101,7 @@ function Footer() {
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Stack spacing={2}>
               <Typography className="footer-title">
-                Stay Connected
+                {t("footer.stayConnected")}
               </Typography>
 
               <Typography
@@ -108,30 +109,48 @@ function Footer() {
                 color="text.secondary"
                 className="footer-description"
               >
-                Receive release drops and seasonal
-                member offers directly to your inbox.
+                {t("footer.newsletterDescription")}
               </Typography>
 
-             <Box
-  component="form"
-  className="footer-subscribe"
-  onSubmit={(e) => e.preventDefault()}
->
-  <TextField
-    size="small"
-    placeholder="Enter your email"
-    type="email"
-    className="footer-email"
-  />
+              <Box
+                component="form"
+                className="footer-subscribe"
+                onSubmit={(e) => e.preventDefault()}
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "stretch",
+                  gap: 1,
+                  width: "100%",
+                }}
+              >
+                <TextField
+                  size="small"
+                  placeholder={t("footer.emailPlaceholder")}
+                  type="email"
+                  className="footer-email"
+                  sx={{
+                    flex: 1,
+                    minWidth: 0,
+                    "& .MuiInputBase-root": {
+                      width: "100%",
+                    },
+                  }}
+                />
 
-  <Button
-    type="submit"
-    variant="contained"
-    className="footer-subscribe-button"
-  >
-    Subscribe
-  </Button>
-</Box>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  className="footer-subscribe-button"
+                  sx={{
+                    flexShrink: 0,
+                    whiteSpace: "nowrap",
+                    minWidth: "auto",
+                  }}
+                >
+                  {t("footer.subscribe")}
+                </Button>
+              </Box>
             </Stack>
           </Grid>
         </Grid>
@@ -144,7 +163,7 @@ function Footer() {
             variant="caption"
             color="text.secondary"
           >
-            © 2025 Shopora Inc. All rights reserved.
+            {t("footer.copyright")}
           </Typography>
 
           <Stack
@@ -153,15 +172,15 @@ function Footer() {
             className="footer-bottom-links"
           >
             <Link href="#" className="footer-link">
-              Privacy Notice
+              {t("footer.privacy")}
             </Link>
 
             <Link href="#" className="footer-link">
-              Terms of Service
+              {t("footer.terms")}
             </Link>
 
             <Link href="#" className="footer-link">
-              Cookie Settings
+              {t("footer.cookies")}
             </Link>
           </Stack>
         </Box>
