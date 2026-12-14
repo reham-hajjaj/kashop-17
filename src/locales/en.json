@@ -274,6 +274,45 @@
     "emailPlaceholder": "Enter your business or personal email",
     "thankYou": "Thank you for joining the club!",
     "getDiscount": "Get 15% Off"
+  },
+
+  "services": {
+    "deliveryTitle": "Free Insured Delivery",
+    "deliveryDescription": "Complimentary express shipping with",
+    "deliverySecondDescription": "real-time transit insurance.",
+    "warrantyTitle": "2-Year Warranty on Tech",
+    "warrantyDescription": "Full hardware coverage and priority",
+    "warrantySecondDescription": "service with expert support.",
+    "returnsTitle": "30-Day Easy Returns",
+    "returnsDescription": "No questions asked policy with",
+    "returnsSecondDescription": "prepaid door-to-door labels.",
+    "supportTitle": "24/7 Expert Support",
+    "supportDescription": "Direct chat access to tech specialists",
+    "supportSecondDescription": "and lifestyle stylists."
+  },
+
+  "signature": {
+    "featuredDrops": "FEATURED DROPS",
+    "title": "Signature Essentials",
+    "allProducts": "All Products",
+    "audio": "Audio",
+    "mobile5G": "Mobile 5G",
+    "apparel": "Apparel",
+    "homeTech": "Home Tech",
+    "bestseller": "Bestseller",
+    "audioCategory": "AUDIO & ACOUSTICS",
+    "product1": "Aura Pro Noise-Cancelling",
+    "newGen": "New Gen",
+    "smartphones": "SMARTPHONES",
+    "product2": "Apex Fold Pro 5G Phone",
+    "organicWool": "Organic Wool",
+    "apparelCategory": "APPAREL",
+    "product3": "Merino Wool Minimalist",
+    "dolbyAtmos": "Dolby Atmos",
+    "homeTheater": "HOME THEATER",
+    "product4": "Studio Soundbar SoundWave 3",
+    "add": "Add"
   }
+
 
 }

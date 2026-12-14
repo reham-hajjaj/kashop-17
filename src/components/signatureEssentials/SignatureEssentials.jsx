@@ -14,29 +14,36 @@ import {
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import StarIcon from "@mui/icons-material/Star";
-import { useNavigate } from "react-router";
+
+import { useTranslation } from "react-i18next";
+
 import "./SignatureEssentials.css";
 import UseAddToCart from "../../hooks/UseAddToCart";
 
 export default function SignatureEssentials() {
-const navigate = useNavigate();
 
-const { mutate: addToCart, isPending } = UseAddToCart();
+  const { t } = useTranslation();
+
+  const { mutate: addToCart, isPending } = UseAddToCart();
+
   return (
-    <Box className="signature-section" sx={{
+    <Box
+      className="signature-section"
+      sx={{
         bgcolor: "background.default",
         color: "text.primary",
-      }} >
+      }}
+    >
 
       {/* Header */}
-      <Box className="signature-header" >
+      <Box className="signature-header">
         <Box>
           <Typography className="signature-label">
-            FEATURED DROPS
+            {t("signature.featuredDrops")}
           </Typography>
 
           <Typography className="signature-title">
-            Signature Essentials
+            {t("signature.title")}
           </Typography>
         </Box>
 
@@ -44,16 +51,14 @@ const { mutate: addToCart, isPending } = UseAddToCart();
           direction="row"
           className="signature-categories"
         >
-          <Button
-  className="category-active"
-  onClick={() => navigate("/products")}
->
-  All Products
-</Button>
-          <Button>Audio</Button>
-          <Button>Mobile 5G</Button>
-          <Button>Apparel</Button>
-          <Button>Home Tech</Button>
+          <Button className="category-active">
+            {t("signature.allProducts")}
+          </Button>
+
+          <Button>{t("signature.audio")}</Button>
+          <Button>{t("signature.mobile5G")}</Button>
+          <Button>{t("signature.apparel")}</Button>
+          <Button>{t("signature.homeTech")}</Button>
         </Stack>
       </Box>
 
@@ -72,7 +77,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
               />
 
               <Typography className="signature-badge">
-                Bestseller
+                {t("signature.bestseller")}
               </Typography>
 
               <IconButton className="signature-favorite">
@@ -82,11 +87,11 @@ const { mutate: addToCart, isPending } = UseAddToCart();
 
             <CardContent className="signature-content">
               <Typography className="signature-category">
-                AUDIO & ACOUSTICS
+                {t("signature.audioCategory")}
               </Typography>
 
               <Typography className="signature-name">
-                Aura Pro Noise-Cancelling
+                {t("signature.product1")}
               </Typography>
 
               <Box className="signature-rating">
@@ -97,6 +102,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   <StarIcon />
                   <StarIcon />
                 </Box>
+
                 <Typography>4.8 (256)</Typography>
               </Box>
 
@@ -105,12 +111,13 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   $299.00
                 </Typography>
 
-             <Button
-  className="signature-add"
-  onClick={() => navigate("/cart")}
->
-  Add
-</Button>
+                <Button
+                  className="signature-add"
+                  onClick={() => addToCart(1)}
+                  disabled={isPending}
+                >
+                  {t("signature.add")}
+                </Button>
               </Box>
             </CardContent>
           </Card>
@@ -128,7 +135,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
               />
 
               <Typography className="signature-badge">
-                New Gen
+                {t("signature.newGen")}
               </Typography>
 
               <IconButton className="signature-favorite">
@@ -138,11 +145,11 @@ const { mutate: addToCart, isPending } = UseAddToCart();
 
             <CardContent className="signature-content">
               <Typography className="signature-category">
-                SMARTPHONES
+                {t("signature.smartphones")}
               </Typography>
 
               <Typography className="signature-name">
-                Apex Fold Pro 5G Phone
+                {t("signature.product2")}
               </Typography>
 
               <Box className="signature-rating">
@@ -153,6 +160,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   <StarIcon />
                   <StarIcon />
                 </Box>
+
                 <Typography>4.8 (102)</Typography>
               </Box>
 
@@ -161,12 +169,9 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   $1,199.00
                 </Typography>
 
-              <Button
-  className="signature-add"
-  onClick={() => navigate("/cart")}
->
-  Add
-</Button>
+                <Button className="signature-add">
+                  {t("signature.add")}
+                </Button>
               </Box>
             </CardContent>
           </Card>
@@ -184,7 +189,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
               />
 
               <Typography className="signature-badge">
-                Organic Wool
+                {t("signature.organicWool")}
               </Typography>
 
               <IconButton className="signature-favorite">
@@ -194,11 +199,11 @@ const { mutate: addToCart, isPending } = UseAddToCart();
 
             <CardContent className="signature-content">
               <Typography className="signature-category">
-                APPAREL
+                {t("signature.apparelCategory")}
               </Typography>
 
               <Typography className="signature-name">
-                Merino Wool Minimalist
+                {t("signature.product3")}
               </Typography>
 
               <Box className="signature-rating">
@@ -209,6 +214,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   <StarIcon />
                   <StarIcon />
                 </Box>
+
                 <Typography>4.8 (320)</Typography>
               </Box>
 
@@ -217,12 +223,9 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   $128.00
                 </Typography>
 
-               <Button
-  className="signature-add"
-  onClick={() => navigate("/cart")}
->
-  Add
-</Button>
+                <Button className="signature-add">
+                  {t("signature.add")}
+                </Button>
               </Box>
             </CardContent>
           </Card>
@@ -240,7 +243,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
               />
 
               <Typography className="signature-badge">
-                Dolby Atmos
+                {t("signature.dolbyAtmos")}
               </Typography>
 
               <IconButton className="signature-favorite">
@@ -250,11 +253,11 @@ const { mutate: addToCart, isPending } = UseAddToCart();
 
             <CardContent className="signature-content">
               <Typography className="signature-category">
-                HOME THEATER
+                {t("signature.homeTheater")}
               </Typography>
 
               <Typography className="signature-name">
-                Studio Soundbar SoundWave 3
+                {t("signature.product4")}
               </Typography>
 
               <Box className="signature-rating">
@@ -265,6 +268,7 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                   <StarIcon />
                   <StarIcon />
                 </Box>
+
                 <Typography>4.8 (180)</Typography>
               </Box>
 
@@ -272,12 +276,10 @@ const { mutate: addToCart, isPending } = UseAddToCart();
                 <Typography className="signature-price">
                   $249.00
                 </Typography>
-<Button
-  className="signature-add"
-  onClick={() => navigate("/cart")}
->
-  Add
-</Button>
+
+                <Button className="signature-add">
+                  {t("signature.add")}
+                </Button>
               </Box>
             </CardContent>
           </Card>

@@ -274,6 +274,45 @@
     "thankYou": "شكرًا لانضمامك إلينا!",
     "getDiscount": "احصل على خصم 15%"
  
-}
+},
+
+  "services": {
+    "deliveryTitle": "توصيل مجاني ومؤمّن",
+    "deliveryDescription": "شحن سريع مجاني مع",
+    "deliverySecondDescription": "تأمين على الشحنات في الوقت الفعلي.",
+    "warrantyTitle": "ضمان لمدة سنتين على الأجهزة التقنية",
+    "warrantyDescription": "تغطية كاملة للأجهزة مع أولوية",
+    "warrantySecondDescription": "الخدمة ودعم من الخبراء.",
+    "returnsTitle": "إرجاع سهل خلال 30 يومًا",
+    "returnsDescription": "سياسة إرجاع دون طرح أي أسئلة مع",
+    "returnsSecondDescription": "ملصقات شحن مسبقة الدفع من وإلى باب المنزل.",
+    "supportTitle": "دعم فني على مدار الساعة",
+    "supportDescription": "تواصل مباشر مع متخصصي التقنية",
+    "supportSecondDescription": "وخبراء أسلوب الحياة."
+  
+},
+
+  "signature": {
+    "featuredDrops": "أحدث المنتجات",
+    "title": "اختياراتنا المميزة",
+    "allProducts": "جميع المنتجات",
+    "audio": "الصوتيات",
+    "mobile5G": "هواتف 5G",
+    "apparel": "الأزياء",
+    "homeTech": "تقنيات المنزل",
+    "bestseller": "الأكثر مبيعاً",
+    "audioCategory": "الصوتيات والسماعات",
+    "product1": "سماعات أورا برو العازلة للضوضاء",
+    "newGen": "الجيل الجديد",
+    "smartphones": "الهواتف الذكية",
+    "product2": "هاتف أبيكس فولد برو 5G",
+    "organicWool": "صوف طبيعي",
+    "apparelCategory": "الأزياء والملابس",
+    "product3": "معطف ميرينو الصوفي بتصميم أنيق",
+    "dolbyAtmos": "دولبي أتموس",
+    "homeTheater": "المسرح المنزلي",
+    "product4": "مكبر الصوت ستوديو ساوندبار 3",
+    "add": "أضف للسلة"
+  }
 
 }
