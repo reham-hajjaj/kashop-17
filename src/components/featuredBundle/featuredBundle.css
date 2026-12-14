@@ -5,36 +5,58 @@
 .featured-bundle-section {
   width: 100%;
   padding: 40px 24px;
-  background-color: transparent;
   box-sizing: border-box;
 }
 
 /* =========================
-   Main Card
+   Main Layout
 ========================= */
 
 .featured-bundle {
+  width: 100%;
+  max-width: 1216px;
+  min-width: 0;
+  margin: 0 auto;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 359.33px) !important;
+
+  gap: 40px;
+  align-items: center;
+
+  direction: ltr;
+
+  padding: 32px;
+  box-sizing: border-box;
+
   background-color: inherit;
   color: inherit;
+
   border: 1px solid;
   border-color: inherit;
   border-radius: 18px;
-  box-sizing: border-box;
 }
 
 /* =========================
-   Left Content
+   Left Text Column
 ========================= */
 
 .featured-bundle-content {
-  width: 576px;
-  height: 360.81px;
-  flex-shrink: 0;
+  grid-column: 1 !important;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 459px;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
+
   gap: 14.8px;
+
+  box-sizing: border-box;
+  text-align: start;
 }
 
 /* =========================
@@ -49,13 +71,14 @@
   width: fit-content;
   padding: 7px 14px;
 
-  background-color: #c13c98;
-  color: #ffffff;
+  background: #c13c98;
+  color: #fff;
   border-radius: 30px;
 }
 
 .featured-bundle-badge svg {
   font-size: 13px;
+  flex-shrink: 0;
 }
 
 .featured-bundle-badge p {
@@ -69,10 +92,12 @@
 ========================= */
 
 .featured-bundle-title {
+  width: 100%;
   font-size: 34px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
   color: inherit;
+  text-align: start;
 }
 
 /* =========================
@@ -80,11 +105,15 @@
 ========================= */
 
 .featured-bundle-description {
+  width: 100%;
+  max-width: 550px;
+
   font-size: 15px !important;
   line-height: 1.8 !important;
+
   color: inherit;
   opacity: 0.7;
-  max-width: 550px;
+  text-align: start;
 }
 
 /* =========================
@@ -92,8 +121,12 @@
 ========================= */
 
 .featured-bundle-features {
+  width: 100%;
+
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+
   gap: 16px 24px;
 }
 
@@ -116,8 +149,19 @@
 }
 
 /* =========================
-   Price
+   Price and Button
 ========================= */
+
+.featured-bundle-bottom {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 24px;
+  flex-wrap: wrap;
+}
 
 .featured-bundle-price {
   display: flex;
@@ -157,13 +201,14 @@
 
 .featured-bundle-button {
   background-color: #c13c98 !important;
-  color: #ffffff !important;
+  color: #fff !important;
 
   padding: 14px 20px !important;
   border-radius: 8px !important;
 
   font-size: 13px !important;
   font-weight: 600 !important;
+
   text-transform: none !important;
   white-space: nowrap;
 }
@@ -173,23 +218,33 @@
 }
 
 /* =========================
-   Right Image Area
+   Right Image Column
 ========================= */
 
 .featured-bundle-visual {
-  width: 359.33px;
+  grid-column: 2 !important;
+
+  width: 100%;
+  max-width: 359.33px;
   height: 459px;
-  flex-shrink: 0;
+
+  min-width: 0;
+
   position: relative;
   overflow: hidden;
+
+  justify-self: end;
+  align-self: center;
+
   border-radius: 14px;
+  box-sizing: border-box;
 }
 
 .featured-bundle-single-image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   border-radius: 12px;
 }
 
@@ -215,6 +270,7 @@
 
 .featured-bundle-allocation {
   position: absolute;
+
   left: 12px;
   right: 12px;
   bottom: 12px;
@@ -224,8 +280,15 @@
 
   background-color: rgba(255, 255, 255, 0.92);
   color: #263957;
+
   border: 1px solid rgba(128, 128, 128, 0.2);
   backdrop-filter: blur(8px);
+}
+
+.allocation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .allocation-title {
@@ -240,6 +303,7 @@
 .allocation-progress {
   width: 48px;
   height: 6px;
+
   background-color: rgba(193, 60, 152, 0.2);
   border-radius: 10px;
   flex-shrink: 0;
@@ -253,64 +317,116 @@
 }
 
 /* =========================
-   Responsive
+   Tablet
 ========================= */
 
-@media (max-width: 1020px) {
+@media (max-width: 1020px) and (min-width: 701px) {
   .featured-bundle {
-    width: 100%;
-  }
-}
-
-@media (max-width: 850px) {
-  .featured-bundle {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr) !important;
+    gap: 24px;
+    padding: 24px;
   }
 
-  .featured-bundle-content {
-    width: 100%;
-    height: auto;
+  .featured-bundle-title {
+    font-size: 28px !important;
   }
 
+  .featured-bundle-content,
   .featured-bundle-visual {
-    width: 100%;
-    height: 450.33px;
+    min-height: 400px;
+    height: 400px;
+  }
+
+  .featured-bundle-bottom {
+    gap: 14px;
   }
 }
 
-@media (max-width: 600px) {
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 700px) {
   .featured-bundle-section {
     padding: 24px 16px;
   }
 
-  ..featured-bundle {
-  background-color: var(--mui-palette-background-paper);
-  color: var(--mui-palette-text-primary);
-  border: 1px solid var(--mui-palette-divider);
+ .featured-bundle {
+  width: 100%;
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+
+  direction: ltr;
 }
 
-.featured-bundle-title,
-.allocation-title {
-  color: var(--mui-palette-text-primary);
+.featured-bundle-content {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  order: 1;
 }
 
-.featured-bundle-description,
-.featured-bundle-feature p,
-.allocation-description {
-  color: var(--mui-palette-text-secondary);
+.featured-bundle-visual {
+  flex: 0 0 359.33px;
+  width: 359.33px;
+  max-width: 359.33px;
+  min-width: 0;
+  order: 2;
 }
+
+@media (max-width: 700px) {
+  .featured-bundle {
+    flex-direction: column !important;
+  }
+
+  .featured-bundle-content,
+  .featured-bundle-visual {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+}
+  .featured-bundle-title {
+    font-size: 26px !important;
+  }
 
   .featured-bundle-bottom {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
   }
 
   .featured-bundle-button {
     width: 100%;
   }
 
+  .featured-bundle-features {
+    gap: 12px;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 400px) {
+  .featured-bundle {
+    padding: 16px;
+  }
+
   .featured-bundle-visual {
-    height: 420px;
+    height: 320px;
+  }
+
+  .featured-bundle-title {
+    font-size: 23px !important;
   }
 }

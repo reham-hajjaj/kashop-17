@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 import {
   Box,
   Button,
@@ -7,9 +7,13 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import "./newsletter.css";
+
 function Newsletter() {
-   const [subscribed, setSubscribed] = useState(false); 
+  const [subscribed, setSubscribed] = useState(false);
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -40,7 +44,7 @@ function Newsletter() {
                 letterSpacing: 1,
               }}
             >
-              JOIN THE CLUB
+              {t("newsletter.joinClub")}
             </Typography>
 
             <Typography
@@ -50,7 +54,7 @@ function Newsletter() {
                 fontSize: { xs: "18px", md: "20px" },
               }}
             >
-              Unlock 15% off your premier order
+              {t("newsletter.title")}
             </Typography>
 
             <Typography
@@ -60,8 +64,7 @@ function Newsletter() {
                 lineHeight: 1.8,
               }}
             >
-              Direct invites to private warehouse drops and
-              hardware firmware release notes.
+              {t("newsletter.description")}
             </Typography>
           </Stack>
 
@@ -80,7 +83,7 @@ function Newsletter() {
             <TextField
               fullWidth
               type="email"
-              placeholder="Enter your business or personal email"
+              placeholder={t("newsletter.emailPlaceholder")}
               size="small"
               sx={{
                 "& .MuiOutlinedInput-root": {
@@ -91,28 +94,28 @@ function Newsletter() {
               }}
             />
 
-          <Button
-  variant="contained"
-  onClick={() => setSubscribed(true)}
-  sx={{
-    textTransform: "none",
-    borderRadius: 2,
-    px: 2,
-    py: 1,
-    fontWeight: 600,
-    whiteSpace: "nowrap",
-    boxShadow: "none",
-  }}
->
-  {subscribed
-    ? "Thank you for joining the club!"
-    : "Get 15% Off"}
-</Button>
+            <Button
+              variant="contained"
+              onClick={() => setSubscribed(true)}
+              sx={{
+                textTransform: "none",
+                borderRadius: 2,
+                px: 2,
+                py: 1,
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+                boxShadow: "none",
+              }}
+            >
+              {subscribed
+                ? t("newsletter.thankYou")
+                : t("newsletter.getDiscount")}
+            </Button>
           </Box>
         </Box>
       </Container>
     </Box>
-  )
+  );
 }
 
-export default Newsletter
+export default Newsletter;

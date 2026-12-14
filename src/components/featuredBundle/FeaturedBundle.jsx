@@ -12,16 +12,17 @@ import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 
 import "./featuredBundle.css";
-import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 
 const FeaturedBundle = () => {
-  const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const isArabic = i18n.language.startsWith("ar");
 
   return (
     <Box
       className="featured-bundle-section"
+      dir="ltr"
       sx={{
         bgcolor: "background.paper",
         color: "text.primary",
@@ -31,11 +32,14 @@ const FeaturedBundle = () => {
       <Box className="featured-bundle">
 
         {/* Left Content */}
-        <Box className="featured-bundle-content">
+
+        <Box
+          className="featured-bundle-content"
+          dir={isArabic ? "rtl" : "ltr"}
+        >
 
           <Box className="featured-bundle-badge">
             <LocalOfferOutlinedIcon />
-
             <Typography>
               {t("featuredBundle.badge")}
             </Typography>
@@ -50,11 +54,11 @@ const FeaturedBundle = () => {
           </Typography>
 
           {/* Features */}
+
           <Box className="featured-bundle-features">
 
             <Box className="featured-bundle-feature">
               <HeadphonesOutlinedIcon />
-
               <Typography>
                 {t("featuredBundle.battery")}
               </Typography>
@@ -62,7 +66,6 @@ const FeaturedBundle = () => {
 
             <Box className="featured-bundle-feature">
               <WaterDropOutlinedIcon />
-
               <Typography>
                 {t("featuredBundle.waterRepellent")}
               </Typography>
@@ -70,7 +73,6 @@ const FeaturedBundle = () => {
 
             <Box className="featured-bundle-feature">
               <Inventory2OutlinedIcon />
-
               <Typography>
                 {t("featuredBundle.pouch")}
               </Typography>
@@ -79,6 +81,7 @@ const FeaturedBundle = () => {
           </Box>
 
           {/* Price and Button */}
+
           <Box className="featured-bundle-bottom">
 
             <Box className="featured-bundle-price">
@@ -102,7 +105,6 @@ const FeaturedBundle = () => {
             <Button
               className="featured-bundle-button"
               endIcon={<ShoppingBagOutlinedIcon />}
-              onClick={() => navigate("/products")}
             >
               {t("featuredBundle.claimBundle")}
             </Button>
@@ -111,8 +113,12 @@ const FeaturedBundle = () => {
 
         </Box>
 
-        {/* Right Side: Product Image */}
-        <Box className="featured-bundle-visual">
+        {/* Right Image */}
+
+        <Box
+          className="featured-bundle-visual"
+          dir="ltr"
+        >
 
           <img
             src="/images/double.png"
@@ -123,6 +129,7 @@ const FeaturedBundle = () => {
           <Box className="featured-bundle-allocation">
 
             <Box className="allocation-content">
+
               <Typography className="allocation-title">
                 {t("featuredBundle.limitedAllocation")}
               </Typography>
@@ -130,6 +137,7 @@ const FeaturedBundle = () => {
               <Typography className="allocation-description">
                 {t("featuredBundle.available")}
               </Typography>
+
             </Box>
 
             <Box className="allocation-progress">
