@@ -5,11 +5,15 @@ import {
   CardMedia,
   Rating,
   Typography,
+  Button,
 } from "@mui/material";
 
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+
 import "./productcard.css";
+
 function ProductCard({ product }) {
   const { t } = useTranslation();
 
@@ -36,22 +40,36 @@ function ProductCard({ product }) {
             {product.name}
           </Typography>
 
-          <Rating value={product.Rating} readOnly />
-
-          <Typography
-            variant="h6"
-            color="primary"
-            className="product-card-price"
-          >
-            ${product.price}
-          </Typography>
+          <Rating
+            value={product.Rating}
+            readOnly
+            className="product-card-rating"
+          />
 
           <Typography
             variant="body2"
             color="success.main"
+            className="product-card-stock"
           >
             {t("products.inStock")}
           </Typography>
+
+          <div className="product-card-bottom">
+            <Button
+              className="product-card-add-button"
+              startIcon={<ShoppingCartOutlinedIcon />}
+              disableRipple
+            >
+              Add to Cart
+            </Button>
+
+            <Typography
+              variant="h6"
+              className="product-card-price"
+            >
+              ${product.price}
+            </Typography>
+          </div>
         </CardContent>
       </CardActionArea>
     </Card>

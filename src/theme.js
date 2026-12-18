@@ -31,6 +31,8 @@ const getTheme = (mode) => {
         secondary: isLight ? "#9299A5" : "#B0BAC8",
       },
 
+      divider: isLight ? "#E5E7EB" : "#344256",
+
       error: {
         main: "#E53935",
       },
@@ -47,7 +49,6 @@ const getTheme = (mode) => {
     typography: {
       fontFamily: "Roboto, Arial, sans-serif",
 
-      // Main headings
       heading: {
         fontFamily: "Roboto, Arial, sans-serif",
         fontSize: "24px",
@@ -56,16 +57,14 @@ const getTheme = (mode) => {
         color: isLight ? "#263957" : "#FFFFFF",
       },
 
-      // Paragraphs
       paragraph: {
         fontFamily: "Roboto, Arial, sans-serif",
         fontSize: "14px",
         fontWeight: 400,
         lineHeight: 1.6,
-        color: "#584049",
+        color: isLight ? "#584049" : "#B0BAC8",
       },
 
-      // Buttons
       button: {
         fontFamily: "Roboto, Arial, sans-serif",
         fontSize: "15px",
@@ -92,6 +91,31 @@ const getTheme = (mode) => {
     },
 
     components: {
+      /* ==============================
+         GLOBAL THEME VARIABLES
+      ============================== */
+
+      MuiCssBaseline: {
+        styleOverrides: (theme) => ({
+          ":root": {
+            "--mui-card-bg": theme.palette.background.paper,
+            "--mui-card-text": theme.palette.text.primary,
+            "--mui-card-border": theme.palette.divider,
+            "--mui-image-bg": isLight ? "#F5F5F5" : "#263447",
+          },
+
+          body: {
+            backgroundColor: theme.palette.background.default,
+            color: theme.palette.text.primary,
+            transition: "background-color 0.25s ease, color 0.25s ease",
+          },
+        }),
+      },
+
+      /* ==============================
+         BUTTONS
+      ============================== */
+
       MuiButton: {
         styleOverrides: {
           root: {
@@ -112,6 +136,10 @@ const getTheme = (mode) => {
         },
       },
 
+      /* ==============================
+         TYPOGRAPHY
+      ============================== */
+
       MuiTypography: {
         defaultProps: {
           variantMapping: {
@@ -121,6 +149,10 @@ const getTheme = (mode) => {
         },
       },
 
+      /* ==============================
+         TEXT FIELDS
+      ============================== */
+
       MuiTextField: {
         defaultProps: {
           fullWidth: true,
@@ -128,10 +160,97 @@ const getTheme = (mode) => {
         },
       },
 
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            backgroundColor: isLight ? "#FFFFFF" : "#1C2533",
+            color: isLight ? "#263957" : "#FFFFFF",
+
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: isLight ? "#E5E7EB" : "#344256",
+            },
+
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#D81B8C",
+            },
+
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#D81B8C",
+            },
+          },
+
+          input: {
+            color: isLight ? "#263957" : "#FFFFFF",
+
+            "&::placeholder": {
+              color: isLight ? "#9299A5" : "#B0BAC8",
+              opacity: 1,
+            },
+          },
+        },
+      },
+
+      MuiInputLabel: {
+        styleOverrides: {
+          root: {
+            color: isLight ? "#9299A5" : "#B0BAC8",
+
+            "&.Mui-focused": {
+              color: "#D81B8C",
+            },
+          },
+        },
+      },
+
+      /* ==============================
+         CARDS
+      ============================== */
+
       MuiCard: {
         styleOverrides: {
           root: {
             borderRadius: 12,
+            backgroundColor: isLight ? "#FFFFFF" : "#1C2533",
+            color: isLight ? "#263957" : "#FFFFFF",
+            borderColor: isLight ? "#E5E7EB" : "#344256",
+            transition: "background-color 0.25s ease, color 0.25s ease",
+          },
+        },
+      },
+
+      /* ==============================
+         SELECT
+      ============================== */
+
+      MuiSelect: {
+        styleOverrides: {
+          select: {
+            color: isLight ? "#263957" : "#FFFFFF",
+          },
+
+          icon: {
+            color: isLight ? "#9299A5" : "#B0BAC8",
+          },
+        },
+      },
+
+      /* ==============================
+         PAGINATION
+      ============================== */
+
+      MuiPaginationItem: {
+        styleOverrides: {
+          root: {
+            color: isLight ? "#263957" : "#FFFFFF",
+
+            "&.Mui-selected": {
+              backgroundColor: "#D81B8C",
+              color: "#FFFFFF",
+
+              "&:hover": {
+                backgroundColor: "#92266F",
+              },
+            },
           },
         },
       },
