@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   Box,
@@ -13,7 +14,8 @@ import {
 
 import useAddToReview from "../hooks/useAddToReview";
 
-function AddReview({productId}) {
+function AddReview({ productId }) {
+  const { t } = useTranslation();
 
   const {
     mutate: addTOReview,
@@ -31,8 +33,8 @@ function AddReview({productId}) {
 
     addTOReview({
       productId,
-     Rating: rating,
-       Comment: comment,
+      Rating: rating,
+      Comment: comment,
     });
   };
 
@@ -55,7 +57,7 @@ function AddReview({productId}) {
           color="#263957"
           mb={1.5}
         >
-          Add Your Review
+          {t("review.addYourReview")}
         </Typography>
 
         <Box component="form" onSubmit={handleAddToReview}>
@@ -64,7 +66,7 @@ function AddReview({productId}) {
             fontWeight="600"
             mb={0.5}
           >
-            Your Rating
+            {t("review.yourRating")}
           </Typography>
 
           <Rating
@@ -75,7 +77,7 @@ function AddReview({productId}) {
           />
 
           <TextField
-            label="Your Comment"
+            label={t("review.yourComment")}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             fullWidth
@@ -103,13 +105,15 @@ function AddReview({productId}) {
               },
             }}
           >
-            {addTOReviewPending ? "Submitting..." : "Submit Review"}
+            {addTOReviewPending
+              ? t("review.submitting")
+              : t("submitReview")}
           </Button>
         </Box>
 
         {isSuccess && (
           <Alert severity="success" sx={{ mt: 1.5 }}>
-            Review added successfully!
+            {t("review.reviewAddedSuccessfully")}
           </Alert>
         )}
 

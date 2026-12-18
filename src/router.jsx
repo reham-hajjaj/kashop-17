@@ -7,7 +7,7 @@ import Home from "./pages/Home/Home.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Register from "./pages/Register/Register.jsx";
 import SendCode from "./assets/SendCode/SendCode.jsx";
-import ProductDetails from "./pages/ProductDetails.jsx";
+import ProductDetails from "./pages/productdetails/ProductDetails.jsx";
 import ResetPassword from "./pages/ResetPassword/ResetPassword.jsx";
 
 import Cart from "./pages/cart/Cart.jsx";

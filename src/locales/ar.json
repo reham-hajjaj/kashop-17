@@ -313,6 +313,13 @@
     "homeTheater": "المسرح المنزلي",
     "product4": "مكبر الصوت ستوديو ساوندبار 3",
     "add": "أضف للسلة"
-  }
-
+  },
+"review": {
+  "addYourReview": "أضف تقييمك",
+  "yourRating": "تقييمك",
+  "yourComment": "تعليقك",
+  "submitting": "جارٍ الإرسال...",
+  "submitReview": "إرسال التقييم",
+  "reviewAddedSuccessfully": "تمت إضافة التقييم بنجاح!"
+}
 }

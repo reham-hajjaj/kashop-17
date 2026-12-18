@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
 
-import UseProduct from '../hooks/UseProduct';
+import UseProduct from '../../hooks/UseProduct';
 
-import { useAuthStore } from '../store/useAuthStore';
-import ReviewItem from '../components/ReviewItem';
+import { useAuthStore } from '../../store/useAuthStore';
+import ReviewItem from '../../components/ReviewItem';
 
 import {
   Alert,
@@ -20,10 +20,10 @@ import {
   Divider
 } from '@mui/material';
 import { Bounce, toast } from 'react-toastify';
-import UseAddToCart from '../hooks/UseAddToCart';
-import useAddToReview from '../hooks/useAddToReview';
-import AddReview from '../components/AddReview';
-
+import UseAddToCart from '../../hooks/UseAddToCart';
+import useAddToReview from '../../hooks/useAddToReview';
+import AddReview from '../../components/AddReview';
+import "./productdetails.css";
 
 
 function ProductDetails() {
@@ -95,7 +95,7 @@ transition: Bounce,
     });
   };
 const handleAddToReview =()=>{
-  addTOReview({
+  addTOReview({ 
    Rating:rating,Comment:comment,
   });
 };

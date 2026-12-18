@@ -312,7 +312,14 @@
     "homeTheater": "HOME THEATER",
     "product4": "Studio Soundbar SoundWave 3",
     "add": "Add"
-  }
-
+  },
+"review": {
+  "addYourReview": "Add Your Review",
+  "yourRating": "Your Rating",
+  "yourComment": "Your Comment",
+  "submitting": "Submitting...",
+  "submitReview": "Submit Review",
+  "reviewAddedSuccessfully": "Review added successfully!"
+}
 
 }

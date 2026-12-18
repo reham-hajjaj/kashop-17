@@ -64,7 +64,7 @@ const { t } = useTranslation();
                     </TableCell>
 <TableCell>
                       <Chip
-                        label={order.amountPaid ?? "Not specified"}
+                        label={order.amountPaid?? "Not specified"}
                         size="small"
                         variant="outlined"
                       />

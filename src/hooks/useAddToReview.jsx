@@ -8,11 +8,13 @@ function useAddToReview() {
     const response = await authAxiosInstance.post(
       `/Products/${productId}/reviews`,
       {
-       Rating,
-       Comment,
+      Rating,
+      Comment,
       }
     );
-
+console.log("Product ID:", productId);
+    console.log("Rating:", Rating);
+    console.log("Comment:", Comment);
     return response.data;
   };
 
