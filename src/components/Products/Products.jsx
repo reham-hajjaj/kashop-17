@@ -8,7 +8,8 @@ import {
 import { UseProducts } from "../../hooks/UseProducts";
 import ProductCard from "./ProductCard";
 import { useTranslation } from "react-i18next";
-import './products.css';
+import "./products.css";
+
 function Products() {
   const { t } = useTranslation();
 
@@ -37,7 +38,7 @@ function Products() {
       </Typography>
 
       <Box className="products-grid">
-        {data?.map((product) => (
+        {data?.slice(0, 3).map((product) => (
           <ProductCard
             key={product.id}
             product={product}

@@ -14,9 +14,10 @@ export default function Home() {
   return (
     <>
     <Hero/>
+      <Categories />
    < Category/>
 < SignatureEssentials/>
-      <Categories />
+    
       <Products />
       <Services/>
       <FeaturedBundle />

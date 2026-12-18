@@ -3,14 +3,12 @@ import React from "react";
 import {
   Box,
   Typography,
-  Button,
   Grid,
 } from "@mui/material";
 
 import HeadphonesIcon from "@mui/icons-material/Headphones";
 import SmartphoneIcon from "@mui/icons-material/Smartphone";
 import CheckroomIcon from "@mui/icons-material/Checkroom";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useTranslation } from "react-i18next";
 
@@ -105,13 +103,9 @@ function Category() {
               className="category-image"
             />
 
-            <Button
-              className="category-link"
-              endIcon={<ArrowForwardIcon />}
-              sx={{ color: "primary.main" }}
-            >
+            <Box className="category-link">
               {t("category.electronics.button")}
-            </Button>
+            </Box>
           </Box>
         </Grid>
 
@@ -156,12 +150,7 @@ function Category() {
               {t("category.phones.title")}
             </Typography>
 
-            <Typography
-              className="category-description"
-              sx={{ color: "text.secondary" }}
-            >
-              {t("category.phones.description")}
-            </Typography>
+            
 
             <Box
               component="img"
@@ -170,13 +159,9 @@ function Category() {
               className="category-image"
             />
 
-            <Button
-              className="category-link"
-              endIcon={<ArrowForwardIcon />}
-              sx={{ color: "primary.main" }}
-            >
+            <Box className="category-link">
               {t("category.phones.button")}
-            </Button>
+            </Box>
           </Box>
         </Grid>
 
@@ -232,16 +217,12 @@ function Category() {
               component="img"
               src="/images/clothes3.png"
               alt="Modern Clothing"
-              className="category-image"
+             
             />
 
-            <Button
-              className="category-link"
-              endIcon={<ArrowForwardIcon />}
-              sx={{ color: "primary.main" }}
-            >
+            <Box className="category-link">
               {t("category.clothing.button")}
-            </Button>
+            </Box>
           </Box>
         </Grid>
 
