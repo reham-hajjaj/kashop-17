@@ -8,58 +8,22 @@ import {
   InputAdornment,
 } from "@mui/material";
 
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
+import AutorenewOutlinedIcon from "@mui/icons-material/AutorenewOutlined";
+
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
+
 import { loginSchema } from "../../validations/authSchemas";
 import axios from "axios";
 import { useAuthStore } from "../../store/useAuthStore";
+import Services from "../../components/services/Services";
 
-// Service Icons
-function ServiceIcon({ type }) {
-  const common = {
-    width: 23,
-    height: 23,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "#B34A91",
-    strokeWidth: 1.8,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-  };
-
-  return (
-    <Box component="svg" {...common} sx={{ flexShrink: 0 }}>
-      {type === "delivery" && (
-        <>
-          <path d="M3 7h11v11H3z" />
-          <path d="M14 11h4l3 3v4h-7z" />
-          <circle cx="7.5" cy="18" r="1.8" />
-          <circle cx="18" cy="18" r="1.8" />
-          <path d="M3 10h8" />
-        </>
-      )}
-
-      {type === "access" && (
-        <>
-          <path d="M12 3l8 5v8l-8 5-8-5V8z" />
-          <path d="M8 12l2.5 2.5L16 9" />
-        </>
-      )}
-
-      {type === "returns" && (
-        <>
-          <path d="M3 11a9 9 0 1 1 2.6 6.4" />
-          <path d="M3 5v6h6" />
-          <path d="M12 7v5l3 2" />
-        </>
-      )}
-    </Box>
-  );
-}
-
-// Google Official-style Logo
+// Google Logo
 function GoogleIcon() {
   return (
     <Box
@@ -106,6 +70,8 @@ function AppleIcon() {
 function Login() {
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
+  const { t } = useTranslation();
+
   const [serverError, setServerError] = useState("");
 
   const {
@@ -126,11 +92,12 @@ function Login() {
         data
       );
 
-      console.log("Registration successful:", response.data);
+      console.log("Login successful:", response.data);
+
       login(response.data.accessToken);
       navigate("/");
     } catch (error) {
-      console.error("Registration error:", error);
+      console.error("Login error:", error);
 
       const message = error.response?.data;
 
@@ -139,31 +106,10 @@ function Login() {
           ? message
           : message?.message ||
               message?.title ||
-              "Registration failed. Please try again."
+              "Login failed. Please try again."
       );
     }
   };
-
-  const services = [
-    {
-      icon: "delivery",
-      title: "Priority Delivery",
-      description:
-        "Track real-time orders directly on your dashboard.",
-    },
-    {
-      icon: "access",
-      title: "Concierge Access",
-      description:
-        "Reserve limited-run tech & lifestyle capsules.",
-    },
-    {
-      icon: "returns",
-      title: "Hassle-Free Returns",
-      description:
-        "30-day hassle-free returns with courier pick-up.",
-    },
-  ];
 
   return (
     <Box
@@ -194,201 +140,258 @@ function Login() {
           gap: 0,
         }}
       >
-       {/* LEFT IMAGE SECTION */}
+        {/* LEFT IMAGE SECTION */}
 
-<Box
-  sx={{
-    width: "100%",
-    height: { xs: 400, lg: "769.84px" },
-    borderRadius: { xs: "12px", lg: "12px 0 0 12px" },
-    overflow: "hidden",
-    position: "relative",
-    flexShrink: 0,
-  }}
->
-  {/* Background Image */}
+        <Box
+          sx={{
+            width: "100%",
+            height: { xs: 400, lg: "769.84px" },
+            borderRadius: { xs: "12px", lg: "12px 0 0 12px" },
+            overflow: "hidden",
+            position: "relative",
+            flexShrink: 0,
+          }}
+        >
+          <Box
+            component="img"
+            src="/images/photo.png"
+            alt="Shopora Member Portal"
+            sx={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              display: "block",
+            }}
+          />
 
-  <Box
-    component="img"
-    src="/images/photo.png"
-    alt="Shopora Member Portal"
-    sx={{
-      width: "100%",
-      height: "100%",
-      objectFit: "cover",
-      objectPosition: "center",
-      display: "block",
-    }}
-  />
+          {/* MEMBER PORTAL BADGE */}
 
-  {/* Member Portal Badge */}
+          <Box
+            sx={{
+              position: "absolute",
+              top: "16px",
+              left: "16px",
+              height: "24px",
+              px: 1.5,
+              display: "flex",
+              alignItems: "center",
+              gap: 0.8,
+              bgcolor: "rgba(255,255,255,0.85)",
+              borderRadius: "20px",
+            }}
+          >
+            <Box
+              sx={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                bgcolor: "#D81B8C",
+              }}
+            />
 
-  <Box
-    sx={{
-      position: "absolute",
-      top: "16px",
-      left: "16px",
-      height: "24px",
-      px: 1.5,
-      display: "flex",
-      alignItems: "center",
-      gap: 0.8,
-      bgcolor: "rgba(255,255,255,0.85)",
-      borderRadius: "20px",
-    }}
-  >
-    <Box
-      sx={{
-        width: 7,
-        height: 7,
-        borderRadius: "50%",
-        bgcolor: "#D81B8C",
-      }}
-    />
+            <Typography
+              sx={{
+                fontSize: 10,
+                fontWeight: 800,
+                color: "#141B2B",
+                letterSpacing: 0.5,
+                whiteSpace: "nowrap",
+              }}
+            >
+          {t("login.memberPortal")}
+            </Typography>
+          </Box>
 
-    <Typography
-      sx={{
-        fontSize: 10,
-        fontWeight: 800,
-        color: "#141B2B",
-        letterSpacing: 0.5,
-        whiteSpace: "nowrap",
-      }}
-    >
-      MEMBER PORTAL
-    </Typography>
-  </Box>
+          {/* TEXT AND BENEFITS OVERLAY */}
 
-  {/* Text and Benefits Overlay */}
+          <Box
+            sx={{
+              position: "absolute",
+              left: "16px",
+              bottom: "16px",
+              width: "173.33px",
+              height: "373px",
+              boxSizing: "border-box",
+              p: "16px",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              bgcolor: "rgba(255,255,255,0.16)",
+              backdropFilter: "blur(8px)",
+              border: "1px solid rgba(255,255,255,0.15)",
+              borderRadius: "10px",
+            }}
+          >
+            <Box>
+              <Typography
+                sx={{
+                  fontSize: 9,
+                  fontWeight: 700,
+                  letterSpacing: 1,
+                  color: "rgba(255,255,255,0.8)",
+                  mb: 1.5,
+                }}
+              >
+               {t("login.designTech")}
+              </Typography>
 
-  <Box
-    sx={{
-      position: "absolute",
-      left: "16px",
-      bottom: "16px",
-      width: "173.33px",
-      height: "373px",
-      boxSizing: "border-box",
-      p: "16px",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "space-between",
-      bgcolor: "rgba(255,255,255,0.16)",
-      backdropFilter: "blur(8px)",
-      border: "1px solid rgba(255,255,255,0.15)",
-      borderRadius: "10px",
-    }}
-  >
-    {/* Main Heading */}
+              <Typography
+                sx={{
+                  fontSize: "24px",
+                  fontWeight: 800,
+                  lineHeight: 1.3,
+                  color: "#FFFFFF",
+                }}
+              >
+                Designed for modern taste. Tailored for you.
+              </Typography>
+            </Box>
 
-    <Box>
-      <Typography
-        sx={{
-          fontSize: 9,
-          fontWeight: 700,
-          letterSpacing: 1,
-          color: "rgba(255,255,255,0.8)",
-          mb: 1.5,
-        }}
-      >
-        DESIGN & TECH
-      </Typography>
+            {/* BENEFITS */}
 
-      <Typography
-        sx={{
-          fontSize: "24px",
-          fontWeight: 800,
-          lineHeight: 1.3,
-          color: "#FFFFFF",
-        }}
-      >
-        Designed for modern taste. Tailored for you.
-      </Typography>
-    </Box>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 2,
+              }}
+            >
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: 1,
+                  alignItems: "flex-start",
+                }}
+              >
+                <Typography sx={{ color: "#D81B8C", fontSize: 17 }}>
+                  ✦
+                </Typography>
 
-    {/* Benefits */}
+                <Box>
+                  <Typography
+                    sx={{
+                      color: "#FFFFFF",
+                      fontSize: 11,
+                      fontWeight: 700,
+                    }}
+                  >
+                     {t("login.exclusiveSelection")}
+                  </Typography>
 
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <Box sx={{ display: "flex", gap: 1, alignItems: "flex-start" }}>
-        <Typography sx={{ color: "#D81B8C", fontSize: 17 }}>
-          ✦
-        </Typography>
+                  <Typography
+                    sx={{
+                      color: "rgba(255,255,255,0.8)",
+                      fontSize: 9,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    Discover products made for your lifestyle.
+                  </Typography>
+                </Box>
+              </Box>
 
-        <Box>
-          <Typography sx={{ color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>
-            Exclusive Selection
-          </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: 1,
+                  alignItems: "flex-start",
+                }}
+              >
+                <Typography sx={{ color: "#FFFFFF", fontSize: 17 }}>
+                  ◉
+                </Typography>
 
-          <Typography sx={{ color: "rgba(255,255,255,0.8)", fontSize: 9, lineHeight: 1.5 }}>
-            Discover products made for your lifestyle.
-          </Typography>
+                <Box>
+                  <Typography
+                    sx={{
+                      color: "#FFFFFF",
+                      fontSize: 11,
+                      fontWeight: 700,
+                    }}
+                  >
+                  {t("login.premiumExperience")}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      color: "rgba(255,255,255,0.8)",
+                      fontSize: 9,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    Enjoy a seamless shopping experience.
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  gap: 1,
+                  alignItems: "flex-start",
+                }}
+              >
+                <Typography sx={{ color: "#FFFFFF", fontSize: 17 }}>
+                  ♡
+                </Typography>
+
+                <Box>
+                  <Typography
+                    sx={{
+                      color: "#FFFFFF",
+                      fontSize: 11,
+                      fontWeight: 700,
+                    }}
+                  >
+                   {t("login.personalStyle")}
+                  </Typography>
+
+                  <Typography
+                    sx={{
+                      color: "rgba(255,255,255,0.8)",
+                      fontSize: 9,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    Find what matches your taste.
+                  </Typography>
+                </Box>
+              </Box>
+            </Box>
+
+            {/* PROTECTED BADGE */}
+
+            <Box
+              sx={{
+                width: "100%",
+                p: 1,
+                boxSizing: "border-box",
+                bgcolor: "rgba(20,27,43,0.65)",
+                borderRadius: "6px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 1,
+              }}
+            >
+              <Typography sx={{ color: "#FFFFFF", fontSize: 15 }}>
+                ◉
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: "#FFFFFF",
+                  fontSize: 10,
+                  fontWeight: 700,
+                }}
+              >
+                {t("login.protected")}
+              </Typography>
+            </Box>
+          </Box>
         </Box>
-      </Box>
 
-      <Box sx={{ display: "flex", gap: 1, alignItems: "flex-start" }}>
-        <Typography sx={{ color: "#FFFFFF", fontSize: 17 }}>
-          ◉
-        </Typography>
-
-        <Box>
-          <Typography sx={{ color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>
-            Premium Experience
-          </Typography>
-
-          <Typography sx={{ color: "rgba(255,255,255,0.8)", fontSize: 9, lineHeight: 1.5 }}>
-            Enjoy a seamless shopping experience.
-          </Typography>
-        </Box>
-      </Box>
-
-      <Box sx={{ display: "flex", gap: 1, alignItems: "flex-start" }}>
-        <Typography sx={{ color: "#FFFFFF", fontSize: 17 }}>
-          ♡
-        </Typography>
-
-        <Box>
-          <Typography sx={{ color: "#FFFFFF", fontSize: 11, fontWeight: 700 }}>
-            Personal Style
-          </Typography>
-
-          <Typography sx={{ color: "rgba(255,255,255,0.8)", fontSize: 9, lineHeight: 1.5 }}>
-            Find what matches your taste.
-          </Typography>
-        </Box>
-      </Box>
-    </Box>
-
-    {/* Protected Badge */}
-
-    <Box
-      sx={{
-        width: "100%",
-        p: 1,
-        boxSizing: "border-box",
-        bgcolor: "rgba(20,27,43,0.65)",
-        borderRadius: "6px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 1,
-      }}
-    >
-      <Typography sx={{ color: "#FFFFFF", fontSize: 15 }}>
-        ◉
-      </Typography>
-
-      <Typography
-        sx={{
-          color: "#FFFFFF",
-          fontSize: 10,
-          fontWeight: 700,
-        }}
-      >
-        100% Protected
-      </Typography>
-    </Box>
-  </Box>
-</Box>
         {/* LOGIN CARD */}
 
         <Paper
@@ -428,7 +431,7 @@ function Login() {
               mb: 1,
             }}
           >
-            Welcome Back to Shopora
+              {t("login.welcome")}
           </Typography>
 
           <Typography
@@ -469,7 +472,7 @@ function Login() {
               }}
             >
               <GoogleIcon />
-              Google
+           {t("login.google")}
             </Box>
 
             <Box
@@ -489,9 +492,11 @@ function Login() {
               }}
             >
               <AppleIcon />
-              Apple ID
+               {t("login.apple")}
             </Box>
           </Box>
+
+          {/* DIVIDER */}
 
           <Box
             sx={{
@@ -522,6 +527,8 @@ function Login() {
             </Alert>
           )}
 
+          {/* LOGIN FORM */}
+
           <Box
             component="form"
             onSubmit={handleSubmit(onSubmit)}
@@ -535,7 +542,7 @@ function Login() {
                 color: "#615E57",
               }}
             >
-              Email Address
+            {t("login.email")}
             </Typography>
 
             <TextField
@@ -574,7 +581,7 @@ function Login() {
                 color: "#615E57",
               }}
             >
-              Password
+               {t("login.password")}
             </Typography>
 
             <TextField
@@ -615,6 +622,8 @@ function Login() {
               ⓘ Must be at least 8 characters
             </Typography>
 
+            {/* REMEMBER AND FORGOT PASSWORD */}
+
             <Box
               sx={{
                 display: "flex",
@@ -640,9 +649,11 @@ function Login() {
                   fontSize: 12,
                 }}
               >
-                Forgot password?
+                {t("login.forgotPassword")}
               </Link>
             </Box>
+
+            {/* SIGN IN BUTTON */}
 
             <Button
               type="submit"
@@ -694,7 +705,7 @@ function Login() {
                   fontWeight: 700,
                 }}
               >
-                Sign up
+                 {t("login.signUp")}
               </Link>
             </Typography>
           </Box>
@@ -716,46 +727,26 @@ function Login() {
             mx: 0,
           }}
         >
-          {services.map((service) => (
-            <Box
-              key={service.title}
-              sx={{
-                width: { xs: "100%", lg: "192px" },
-                minWidth: 0,
-                height: "126px",
-                p: "12px",
-                boxSizing: "border-box",
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-              }}
-            >
-              <ServiceIcon type={service.icon} />
+          <Services.Item
+            icon={<LocalShippingOutlinedIcon />}
+            title={t("services.deliveryTitle")}
+            description={t("services.deliveryDescription")}
+            secondDescription={t("services.deliverySecondDescription")}
+          />
 
-              <Box sx={{ minWidth: 0 }}>
-                <Typography
-                  sx={{
-                    fontSize: 12,
-                    fontWeight: 800,
-                    color: "text.primary",
-                    mb: 0.5,
-                  }}
-                >
-                  {service.title}
-                </Typography>
+          <Services.Item
+            icon={<VerifiedUserOutlinedIcon />}
+            title={t("services.warrantyTitle")}
+           description={t("services.warrantyDescription")}
+            secondDescription={t("services.warrantySecondDescription")}
+          />
 
-                <Typography
-                  sx={{
-                    fontSize: 10,
-                    lineHeight: 1.6,
-                    color: "text.secondary",
-                  }}
-                >
-                  {service.description}
-                </Typography>
-              </Box>
-            </Box>
-          ))}
+          <Services.Item
+            icon={<AutorenewOutlinedIcon />}
+            title={t("services.returnsTitle")}
+            description={t("services.returnsDescription")}
+            secondDescription={t("services.returnsSecondDescription")}
+          />
         </Box>
       </Box>
     </Box>
