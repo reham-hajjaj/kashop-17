@@ -23,7 +23,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
-
+import PersonIcon from "@mui/icons-material/Person";
 function Navbar() {
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
@@ -164,8 +164,7 @@ function Navbar() {
           <Avatar
             src="/images/person.png"
             alt="Profile"
-            component={Link}
-            to="/profile"
+          
             sx={{
               width: "32px",
               height: "32px",
@@ -270,6 +269,19 @@ function Navbar() {
               <Badge color="primary" variant="dot">
                 <ShoppingCartIcon fontSize="small" />
               </Badge>
+            </IconButton>
+          </Tooltip>
+          <Tooltip title={t("nav.profile")}>
+            <IconButton
+              component={Link}
+              to="/profile"
+              size="small"
+              sx={{
+                color: "text.primary",
+                p: 0.5,
+              }}
+            >
+              <PersonIcon fontSize="small" />
             </IconButton>
           </Tooltip>
         </Box>
