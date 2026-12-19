@@ -23,6 +23,7 @@ import ChangePassword from "./components/profile/ChangePassword.jsx";
 
 import ProductsPage from "./pages/Products/ProductsPage.jsx";
 import Categories from "./pages/categories/Categories.jsx";
+import About from "./pages/about/About.jsx";
 
 const router = createBrowserRouter([
   {
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
       {
         path: "products",
         element: <ProductsPage />,
+      },
+      {
+        path:"about",
+        element:<About/>
       },
       {
         path: "categories",

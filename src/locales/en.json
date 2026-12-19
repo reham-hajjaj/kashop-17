@@ -39,6 +39,7 @@
 "searchPlaceholder": "Enter product name",
 "noProductsFound": "No products found"
 },
+
 "login": {
   "memberPortal": "MEMBER PORTAL",
   "designTech": "DESIGN & TECH",
@@ -142,6 +143,10 @@
 "warrantyDescription": "100% genuine factory warranty coverage active at delivery.",
 "conciergeTitle": "24/7 Priority Concierge:",
 "conciergeDescription": "Live support agents via chat or private phone link."
+},
+"about": {
+  "title": "About Shopora",
+  "description": "Your Style, Your Choice, Your Shopping Experience."
 },
 "profile": {
 "title": "My Profile",
