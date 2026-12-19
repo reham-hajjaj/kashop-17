@@ -11,6 +11,7 @@ function useProfile() {
     console.log("Profile Data:", response.data);
 
     return response.data;
+     
   };
 
   return useQuery({

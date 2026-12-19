@@ -46,7 +46,11 @@ function Category() {
       </Box>
 
       {/* Category Grid */}
-      <Grid container spacing={3} className="category-grid">
+      <Grid
+        container
+        spacing={3}
+        className="category-grid"
+      >
 
         {/* Category 1 */}
         <Grid
@@ -150,8 +154,6 @@ function Category() {
               {t("category.phones.title")}
             </Typography>
 
-            
-
             <Box
               component="img"
               src="/images/back.png"
@@ -217,7 +219,7 @@ function Category() {
               component="img"
               src="/images/clothes3.png"
               alt="Modern Clothing"
-             
+              className="category-image"
             />
 
             <Box className="category-link">

@@ -28,6 +28,7 @@ function AddReview({ productId }) {
   const [rating, setRating] = useState(4);
   const [comment, setComment] = useState("");
 
+  // Submit Review
   const handleAddToReview = (e) => {
     e.preventDefault();
 
@@ -60,7 +61,10 @@ function AddReview({ productId }) {
           {t("review.addYourReview")}
         </Typography>
 
-        <Box component="form" onSubmit={handleAddToReview}>
+        <Box
+          component="form"
+          onSubmit={handleAddToReview}
+        >
           <Typography
             variant="body2"
             fontWeight="600"
@@ -72,14 +76,18 @@ function AddReview({ productId }) {
           <Rating
             size="medium"
             value={rating}
-            onChange={(e, newValue) => setRating(newValue)}
+            onChange={(e, newValue) =>
+              setRating(newValue || 0)
+            }
             sx={{ mb: 0.5 }}
           />
 
           <TextField
             label={t("review.yourComment")}
             value={comment}
-            onChange={(e) => setComment(e.target.value)}
+            onChange={(e) =>
+              setComment(e.target.value)
+            }
             fullWidth
             multiline
             rows={2}
@@ -93,11 +101,16 @@ function AddReview({ productId }) {
             variant="contained"
             fullWidth
             size="medium"
-            disabled={addTOReviewPending || rating === 0}
+            disabled={
+              addTOReviewPending ||
+              !productId ||
+              rating === 0 ||
+              !comment.trim()
+            }
             sx={{
               mt: 1.5,
               borderRadius: 2,
-              backgroundColor: "#C13C98",
+              backgroundColor: "#D81B8C",
               fontWeight: "bold",
               textTransform: "none",
               "&:hover": {
@@ -107,7 +120,7 @@ function AddReview({ productId }) {
           >
             {addTOReviewPending
               ? t("review.submitting")
-              : t("submitReview")}
+              : t("review.submitReview")}
           </Button>
         </Box>
 
@@ -119,7 +132,8 @@ function AddReview({ productId }) {
 
         {isError && (
           <Alert severity="error" sx={{ mt: 1.5 }}>
-            {error?.response?.data?.message || error?.message}
+            {error?.response?.data?.message ||
+              error?.message}
           </Alert>
         )}
       </CardContent>
