@@ -1,6 +1,3 @@
-import React from "react";
-import { Link } from "react-router";
-
 import {
   AppBar,
   Box,
@@ -10,8 +7,10 @@ import {
   Toolbar,
   Tooltip,
   Typography,
-  Avatar,
 } from "@mui/material";
+
+import React from "react";
+import { Link } from "react-router";
 
 import { useAuthStore } from "../../store/useAuthStore";
 import { useThemeStore } from "../../store/ThemeStore";
@@ -21,6 +20,7 @@ import { useTranslation } from "react-i18next";
 
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
+import PersonIcon from "@mui/icons-material/Person";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 
@@ -65,7 +65,7 @@ function Navbar() {
           display: "grid",
           gridTemplateColumns: {
             xs: "1fr auto",
-            md: "1fr 308.78px 1fr",
+            md: "1fr 309.9px 1fr",
           },
 
           alignItems: "center",
@@ -73,41 +73,26 @@ function Navbar() {
           gap: 1,
         }}
       >
-        {/* Right Side: Logout, Login, Register and Profile */}
+        {/* Right Side: Login and Register */}
 
         <Box
           sx={{
-            display: { xs: "none", md: "flex" },
-            alignItems: "center",
-            justifyContent: "flex-end",
-            gap: 1,
-            gridColumn: 3,
-            gridRow: 1,
-          }}
+    display: { xs: "none", md: "flex" },
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 1,
+    gridColumn: 3,
+    gridRow: 1,
+  }}
+  
         >
           {token ? (
             <Button
               onClick={Logout}
-              variant="contained"
               sx={{
-                width: "84.42px",
-                height: "28px",
-                minWidth: "84.42px",
-                px: "16px",
-                pt: "4px",
-                pb: "4px",
-                backgroundColor: "#D81B8C",
-                color: "#FFFFFF",
-                borderRadius: "6px",
-                fontSize: "12px",
+                color: "text.primary",
                 textTransform: "none",
-                fontWeight: 600,
-                boxShadow: "none",
-
-                "&:hover": {
-                  backgroundColor: "#92266F",
-                  boxShadow: "none",
-                },
+                fontWeight: 500,
               }}
             >
               {t("nav.logout")}
@@ -121,9 +106,6 @@ function Navbar() {
                   color: "text.primary",
                   textTransform: "none",
                   fontWeight: 500,
-                  fontSize: "13px",
-                  minWidth: "auto",
-                  px: 1,
                 }}
               >
                 {t("nav.login")}
@@ -134,16 +116,10 @@ function Navbar() {
                 to="/register"
                 variant="contained"
                 sx={{
-                  width: "84.42px",
-                  height: "28px",
-                  minWidth: "84.42px",
-                  px: "16px",
-                  pt: "4px",
-                  pb: "4px",
-                  backgroundColor: "#D81B8C",
+                  backgroundColor: "#C13C98",
                   color: "#FFFFFF",
                   borderRadius: "6px",
-                  fontSize: "12px",
+                  px: 2,
                   textTransform: "none",
                   fontWeight: 600,
                   boxShadow: "none",
@@ -156,23 +132,9 @@ function Navbar() {
               >
                 {t("nav.register")}
               </Button>
+              
             </>
           )}
-
-          {/* Profile Image - Far Right */}
-
-          <Avatar
-            src="/images/person.png"
-            alt="Profile"
-            component={Link}
-            to="/profile"
-            sx={{
-              width: "32px",
-              height: "32px",
-              cursor: "pointer",
-              flexShrink: 0,
-            }}
-          />
         </Box>
 
         {/* Center: Navigation Links */}
@@ -186,7 +148,7 @@ function Navbar() {
             alignItems: "center",
             justifyContent: "center",
 
-            width: { xs: "auto", md: "308.78px" },
+            width: { xs: "auto", md: "309.9px" },
             height: "20px",
 
             gap: { xs: 0.5, md: 0.8 },
@@ -200,7 +162,7 @@ function Navbar() {
               minWidth: 0,
               px: 0.5,
               fontSize: "13px",
-              color: "#D81B8C",
+              color: "#C13C98",
               textTransform: "none",
               fontWeight: 600,
               whiteSpace: "nowrap",
@@ -240,8 +202,7 @@ function Navbar() {
           >
             {t("nav.productsPage")}
           </Button>
-
-          <Button
+ <Button
             component={Link}
             to="/categories"
             sx={{
@@ -254,9 +215,8 @@ function Navbar() {
               whiteSpace: "nowrap",
             }}
           >
-            Categories
+             Categories
           </Button>
-
           <Tooltip title={t("nav.carts")}>
             <IconButton
               component={Link}
@@ -272,23 +232,37 @@ function Navbar() {
               </Badge>
             </IconButton>
           </Tooltip>
+
+          <Tooltip title={t("nav.profile")}>
+            <IconButton
+              component={Link}
+              to="/profile"
+              size="small"
+              sx={{
+                color: "text.primary",
+                p: 0.5,
+              }}
+            >
+              <PersonIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         </Box>
 
         {/* Left Side: Logo and Settings */}
 
         <Box
           sx={{
-            gridColumn: { xs: 2, md: 1 },
-            gridRow: 1,
+    gridColumn: { xs: 2, md: 1 },
+    gridRow: 1,
 
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-start",
-            gap: { xs: 0.5, md: 1 },
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-start",
+    gap: { xs: 0.5, md: 1 },
 
-            direction: "ltr",
-            flexShrink: 0,
-          }}
+    direction: "ltr",
+    flexShrink: 0,
+  }}
         >
           <Box
             component={Link}
@@ -304,7 +278,7 @@ function Navbar() {
           >
             <ShoppingBagOutlinedIcon
               sx={{
-                color: "#D81B8C",
+                color: "#C13C98",
                 fontSize: 26,
               }}
             />
@@ -322,7 +296,9 @@ function Navbar() {
           </Box>
 
           <Tooltip
-            title={mode === "light" ? "Dark mode" : "Light mode"}
+            title={
+              mode === "light" ? "Dark mode" : "Light mode"
+            }
           >
             <IconButton
               onClick={toggleMode}

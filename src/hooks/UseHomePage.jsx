@@ -5,9 +5,9 @@ import i18next from 'i18next';
 
 export default  function UseHomePage() {
     return useQuery({
-        queryKey:["HomePage"],
+        queryKey: ["HomePage"],
         queryFn:async()=>{
-            const response =await axiosInstance.get(`/api/Home`,
+            const response =await axiosInstance.get(`/Home`,
             { 
                 params:{
                 limit:10,

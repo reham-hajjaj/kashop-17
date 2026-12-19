@@ -33,7 +33,7 @@ function AddReview({ productId }) {
     e.preventDefault();
 
     addTOReview({
-      productId,
+ productId,
       Rating: rating,
       Comment: comment,
     });
