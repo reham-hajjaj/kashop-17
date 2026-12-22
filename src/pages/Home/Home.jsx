@@ -6,7 +6,7 @@ import Hero from '../../components/hero/Hero';
 import Category from '../../components/category/Category';
 import SignatureEssentials from '../../components/signatureEssentials/SignatureEssentials';
 import Services from '../../components/services/Services';
-import FeaturedBundle from '../../components/FeaturedBundle/FeaturedBundle';
+import FeaturedBundle from '../../components/featuredBundle/FeaturedBundle';
 import Newsletter from '../../components/newsletter/Newsletter';
 export default function Home() {
   
