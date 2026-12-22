@@ -314,23 +314,18 @@ function Navbar() {
               flexShrink: 0,
             }}
           >
-            <ShoppingBagOutlinedIcon
-              sx={{
-                color: "#D81B8C",
-                fontSize: 26,
-              }}
-            />
-
-            <Typography
-              sx={{
-                fontSize: "18px",
-                fontWeight: 700,
-                letterSpacing: "-0.5px",
-                color: "text.primary",
-              }}
-            >
-              Kashop
-            </Typography>
+            <Box
+  component="img"
+  src="/images/Logo.png"
+  alt="ShoporaLogo"
+  sx={{
+    width: "122.27px",
+    height: "32px",
+    objectFit: "contain",
+    display: "block",
+    flexShrink: 0,
+  }}
+/>
           </Box>
 
           <Tooltip
